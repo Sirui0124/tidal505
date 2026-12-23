@@ -1,0 +1,245 @@
+/* Load after cinema.css. Everything here is confined to the season root. */
+.fb-season{--ss-line:#accfc642;--ss-flow:clamp(12px,2vw,36px);--ss-night:#091c2ae6;--ss-hit:clamp(44px,6.5vh,72px)}
+.fb-season :is(ul,ol,blockquote,figure){list-style:none;padding:0;margin:0}
+.fb-season .ss-scroll{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:9px;touch-action:pan-y}
+.fb-season .ss-scroll button:focus-visible{outline-offset:-4px;box-shadow:inset 0 0 0 6px #176888}
+.fb-season .ss-booth{z-index:-2;position:absolute;inset:0;
+ background:
+ radial-gradient(ellipse at 93% 42%,#2d636651,transparent 57%),
+ linear-gradient(105deg,#041421d9 0%,#06182add 42%,#0a2236f5 100%),
+ url(../assets/opening-r02.png) left 43%/185% auto no-repeat}
+.fb-season :is(.fb-hud,.fb-dialogue,.fb-activity,.fb-practice,.fb-songs,.fb-walk){background:#0b2133}
+.fb-season .f-live[data-render="missing"]{background:linear-gradient(120deg,#041a29e3,#123148f0),url(../assets/opening-r02.png) left 37%/215% auto no-repeat}
+.fb-season .ss-review{position:absolute;bottom:var(--bottom);right:var(--right);color:#f3faf8;letter-spacing:.08em;
+ padding:.38em .73em;background:#061323c7;font-size:.78em}
+.fb-season .f-apply input{min-width:44px}
+.fb-season .f-apply label{font-size:.96em}
+.fb-season .f-apply label:focus-within{outline:2px solid #ffdf76;outline-offset:3px}
+.fb-season .ss-caption{display:block;color:var(--ice);font-size:.91em;line-height:1.48;font-weight:630;letter-spacing:.04em}
+.fb-season .ss-actions{display:flex;gap:.62em;flex-wrap:wrap}
+.fb-season .ss-actions>.f-command{flex:1 1 auto;gap:.68em;white-space:nowrap}
+.fb-season .ss-split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;flex:1;min-height:0;
+ gap:clamp(24px,5.2vw,120px);margin:clamp(12px,4vh,86px) 2.5vw 1.6vh}
+.fb-season .ss-split>*{min-height:0;min-width:0}
+.fb-season .ss-story{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(10px,1.75vh,34px);padding:.6em .7em .6em 0}
+.fb-season .ss-story>*{flex:none}
+.fb-season .ss-story :is(h2,strong){font-weight:740;letter-spacing:.03em}
+.fb-season .ss-story h2{font-size:clamp(24px,2.95vw,60px);line-height:1.28;text-wrap:balance}
+.fb-season .ss-story p,.fb-season .ss-memories p{color:#f5fafb;line-height:1.77;font-size:1.07em}
+.fb-season .ss-story>.f-command{align-self:start;min-width:11em;margin:.4em}
+.fb-season blockquote{border-left:2px solid var(--gold);padding-left:.85em;color:#fff0bc;line-height:1.73}
+.fb-season .ss-facts{display:flex;flex-wrap:wrap;gap:.5em 1.65em;align-items:center;color:var(--ice);font-size:.92em}
+.fb-season .ss-facts li{display:flex;align-items:baseline;gap:.51em;white-space:nowrap}
+.fb-season .ss-facts b{color:#fffaf0;font-size:1.25em;font-weight:700;font-variant-numeric:tabular-nums}
+.fb-season .ss-face,.fb-season .ss-monogram{display:grid;place-items:center;flex:none;overflow:hidden;
+ width:clamp(36px,3.7vw,78px);aspect-ratio:4/5;object-fit:cover;object-position:center top;
+ color:#d7efee;background:#9ebbb82e;border-radius:3px;font-family:"Songti SC",serif;font-weight:700}
+.fb-season .ss-monogram{border:1px solid var(--ss-line)}
+.fb-season .ss-face .f-portrait{width:100%;height:100%}
+.fb-season .ss-cast{display:flex;gap:.58em 1em;flex-wrap:wrap}
+.fb-season .ss-cast li{display:flex;align-items:center;gap:.48em}
+.fb-season .ss-cast b{font-weight:650;font-size:.95em}
+.fb-season .ss-cast .ss-face,.fb-season .ss-cast .ss-monogram{width:2.38em}
+.fb-season .ss-transfer{display:flex;gap:1em;flex-wrap:wrap}
+.fb-season .ss-transfer :is(label,button){position:relative;display:flex;align-items:center;min-height:44px;padding:.6em .93em;
+ border:1px solid #84aca7;justify-content:center;cursor:pointer}
+.fb-season .ss-transfer button:disabled{cursor:default}
+.fb-season .ss-transfer input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.fb-season .ss-transfer label:focus-within{outline:2px solid #f6fcfc;outline-offset:3px}
+.fb-season .fb-modal>p:empty{display:none}
+
+/* Keep the day, the next recording and all original actions at the edges. */
+.fb-season .fb-hud>.ss-facts{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);flex-wrap:nowrap;
+ min-height:var(--hit);padding:.55em 1.1em;background:#061523cb;gap:1.1em}
+.fb-season .fb-hud .f-time span{max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-season .ss-mission{margin-top:3vh;align-self:flex-start;position:relative;display:grid;gap:.48em;max-width:40vw;
+ border-left:3px solid var(--gold);background:linear-gradient(90deg,#071a2bf5,#061929d6 93%,transparent);
+ padding:.77em 2em .96em 1.07em}
+.fb-season .ss-mission h2{font-size:1.16em;line-height:1.43}
+.fb-season .ss-mission>div,.fb-season .ss-near{display:flex;gap:.53em}
+.fb-season .ss-mission .f-command{font-size:.97em}
+.fb-season .ss-near{position:absolute;bottom:calc(var(--bottom) + var(--ss-hit) + 1em);right:var(--right)}
+.fb-season .ss-near .f-command{background:#071c30d9}
+.fb-season .ss-dock{position:absolute;bottom:var(--bottom);right:var(--right);left:var(--left);display:flex;
+ align-items:stretch;justify-content:flex-end;background:linear-gradient(90deg,transparent,#041424bd 41%,#071828ec)}
+.fb-season .ss-dock button{display:flex;align-items:center;justify-content:center;gap:.56em;color:white;
+ min-width:44px;min-height:var(--ss-hit);padding:.65em 1.32em;text-shadow:0 1px 4px #001225}
+.fb-season .ss-dock .fb-icon{color:var(--ice)}
+.fb-season .ss-dock button+button{border-left:1px solid var(--ss-line)}
+.fb-season .f-dialogue{min-height:0}
+.fb-season .f-dialogue .f-copy{min-height:0;max-height:calc(100dvh - var(--top) - var(--bottom) - var(--hit) - var(--dialog-base) - 1em);
+ overflow:auto;overscroll-behavior:contain}
+.fb-season .f-dialogue blockquote{font-size:.93em;color:#ffeeb8}
+.fb-season .f-dialogue>.film-buttons{min-height:0;max-height:calc(100dvh - var(--top) - var(--bottom) - var(--hit) - var(--dialog-base) - .75em);
+ overflow:auto;overscroll-behavior:contain;padding:.35em}
+.fb-season .ss-advice{background:#071828e3;padding:.7em 1em;min-height:0;max-height:27vh;overflow:auto;line-height:1.47}
+.fb-season .fb-practice .f-record-actions{width:min(35vw,480px);max-height:calc(100% - var(--top) - var(--bottom) - var(--hit) - 2em)}
+.fb-season .fb-practice .film-buttons{display:grid;gap:.58em;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.fb-season .fb-practice .film-buttons .f-command{gap:.55em;line-height:1.28;padding:.7em .96em}
+.fb-season .fb-practice .film-buttons .gold:last-child:nth-child(odd){grid-column:1/-1}
+.fb-season .fb-performance .f-lower{max-width:36vw}
+.fb-season .fb-performance .f-lower span{display:block;letter-spacing:.07em;font-size:.9em;max-height:3em;overflow:auto}
+.fb-season .fb-performance .f-lower:has(+.f-controls) strong{font-size:1.2em}
+.fb-season .fb-performance .f-stage-lyric:not(:empty)~.f-lower{visibility:hidden}
+.fb-season.fb-no-lyrics .fb-performance .f-stage-lyric~.f-lower{visibility:visible}
+
+/* Lists advance in the host's order. The same scrolling region survives selection. */
+.fb-season .ss-directory{grid-template-columns:minmax(0,28%) 1fr;gap:4vw}
+.fb-season .ss-person{display:flex;gap:2.5vw;align-items:center;min-width:0}
+.fb-season .ss-hero{width:min(23vw,45vh);max-height:100%;border-radius:0}
+.fb-season .ss-person .ss-story{max-height:100%;flex:1}
+.fb-season .ss-person .ss-story h2{font-size:2em}
+.fb-season .ss-peer,.fb-season .ss-take,.fb-season .ss-map button{
+ display:flex;align-items:center;gap:1em;width:100%;text-align:left;
+ padding:.64em .8em;min-height:var(--ss-hit);border-top:1px solid var(--ss-line);font-weight:560}
+.fb-season .ss-peer>span:not(.ss-face,.ss-monogram),.fb-season .ss-take span,.fb-season .ss-map button span{
+ display:flex;flex-direction:column;justify-content:center;gap:.23em;min-width:0}
+.fb-season :is(.ss-peer,.ss-take,.ss-map button) small{color:#bed9d7;font-size:.85em}
+.fb-season .ss-peer>.fb-icon,.fb-season .ss-peer>strong,.fb-season .ss-take>b{margin-left:auto}
+.fb-season .ss-peer[aria-pressed="true"],.fb-season .ss-map [aria-current]{background:#17535dcc;box-shadow:inset 3px 0 var(--gold)}
+.fb-season .ss-peer[aria-pressed="true"] b,.fb-season .ss-peer[aria-pressed="true"] strong,.fb-season .ss-map [aria-current] b{color:#ffe994}
+.fb-season .ss-teamlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .86em;align-content:start}
+.fb-season .ss-teamlist .ss-peer{gap:.65em}
+.fb-season .ss-teamlist .ss-peer strong{font:italic 730 1.28em "Avenir Next",sans-serif}
+.fb-season .ss-schedule{display:flex;flex-direction:column;justify-content:safe center}
+.fb-season .ss-schedule li{display:grid;grid-template-columns:1fr minmax(0,1.35fr) .96fr;align-items:center;
+ padding:1.2em .95em;border-top:1px solid var(--ss-line);gap:.35em}
+.fb-season .ss-schedule small{display:block;color:var(--ice);font-weight:500}
+.fb-season .ss-schedule strong{text-align:right;font-weight:650}
+.fb-season .ss-schedule [aria-current]{background:#21414fca;color:var(--gold)}
+.fb-season .ss-memories{padding:.55em .86em}
+.fb-season .ss-memories h2,.fb-season .ss-right h2{font-size:1.18em;margin-bottom:.75em}
+.fb-season .ss-memories article{border-top:1px solid var(--ss-line);padding:1.05em 0}
+.fb-season .ss-memories article p{margin-top:.55em}
+.fb-season .ss-contrasts{font-variant-numeric:tabular-nums}
+.fb-season .ss-board{grid-template-columns:.92fr 1.08fr}
+.fb-season .ss-board .ss-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.9em;gap:1em .72em}
+.fb-season .ss-board .ss-facts li{padding-top:.7em;border-top:1px solid var(--ss-line)}
+.fb-season .ss-right{display:flex;flex-direction:column;min-height:0;padding-bottom:.32em}
+.fb-season .ss-right>.gold{align-self:flex-end;min-width:45%;margin:1em .4em 0 0}
+.fb-season .rank-list{flex:1}
+.fb-season .rank-list li{display:flex;align-items:center;gap:.93em;padding:.58em .85em;border-top:1px solid var(--ss-line)}
+.fb-season .rank-list li>strong{min-width:1.58em;font:italic 700 1.4em "Avenir Next",sans-serif;font-variant-numeric:tabular-nums}
+.fb-season .rank-list li>span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:630}
+.fb-season .rank-list li.is-player{color:#ffea9f;background:#20505a;border-left:3px solid var(--gold)}
+.fb-season .ss-ending{grid-template-columns:1.1fr .9fr}
+.fb-season .ss-endcast{display:flex;justify-content:safe center;align-items:center;flex-direction:column;gap:1.1em}
+.fb-season .ss-endcast .ss-cast{justify-content:center;gap:1.35em}
+.fb-season .ss-endcast .ss-cast li{flex-direction:column}
+.fb-season .ss-endcast .ss-cast :is(.ss-face,.ss-monogram){width:min(8vw,13vh)}
+.fb-season .ss-endcast .ss-monogram{font-size:1.45em}
+.fb-season .ss-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:3.75vh;gap:0 2.8vw;align-content:safe center}
+.fb-season .ss-map button{padding:1.25em 1em}
+.fb-season .ss-map .fb-icon{color:var(--ice)}
+.fb-season .ss-map small:empty{display:none}
+.fb-season #room3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:none}
+.fb-season .ss-travel{position:absolute;left:var(--left);top:calc(var(--top) + var(--hit) + 1em);width:min(25vw,320px);background:#051825de;padding:.5em}
+.fb-season #walk-map{display:block;width:100%;height:auto;max-height:27vh;object-fit:contain}
+.fb-season #walk-guide{font-size:.83em;line-height:1.43;margin-top:.2em}
+.fb-season :is(.ss-talks,.walk-doors){position:absolute;right:var(--right);max-width:60vw;display:flex;gap:.48em;touch-action:pan-x;padding:.4em}
+.fb-season :is(.ss-talks,.walk-doors) .f-command{flex:none;background:#061b2dde}
+.fb-season .ss-talks{top:calc(var(--top) + var(--hit) + .75em)}
+.fb-season .walk-doors{bottom:calc(var(--bottom) + var(--hit) + 1.05em)}
+.fb-season .walk-doors button.near{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.fb-season .ss-steps{display:flex;gap:.56em;align-self:flex-end;margin-top:auto}
+.fb-season .ss-steps>button:not(.f-command){min-height:44px;padding:.5em 1em;background:#061829dd;border:1px solid var(--ss-line)}
+@media(hover:hover){
+ .fb-season :is(.ss-transfer,.ss-map,.ss-dock,.ss-steps) button:not(.gold,:disabled):hover,
+ .fb-season :is(.ss-peer,.ss-take):hover{background:#1e5063}
+}
+@media(orientation:landscape) and (max-height:600px),(max-width:980px){
+ .fb-season .ss-split{margin:2vh 0 0;gap:3vw}
+ .fb-season .ss-story{gap:.56em;padding:.52em .35em}
+ .fb-season .ss-story h2{font-size:1.72em}
+ .fb-season .ss-story p,.fb-season .ss-memories p{font-size:.98em;line-height:1.58}
+ .fb-season .ss-actions{gap:.5em}
+ .fb-season .ss-actions .f-command{padding:.46em .67em;gap:.57em}
+ .fb-season .ss-peer,.fb-season .ss-take{padding:.34em .45em;gap:.62em}
+ .fb-season .ss-face,.fb-season .ss-monogram{width:30px}
+ .fb-season .ss-hero{width:min(19vw,45vh)}
+ .fb-season .ss-person{gap:1.4vw}
+ .fb-season .ss-schedule li{padding:.57em .6em;font-size:.94em}
+ .fb-season .ss-map{margin-top:1vh;gap:0 2vw}
+ .fb-season .ss-map button{padding:.6em .48em;gap:.6em}
+ .fb-season .ss-peer>strong{font-size:.94em}
+ .fb-season .ss-teamlist{gap:0 .36em}
+ .fb-season .ss-teamlist .ss-peer{gap:.43em}
+ .fb-season .rank-list li{padding:.36em .58em;gap:.7em}
+ .fb-season .ss-right>.gold{margin:.46em .35em 0 0}
+ .fb-season .ss-board .ss-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.33em}
+ .fb-season .ss-board .ss-facts li{padding-top:.35em}
+ .fb-season .ss-near{bottom:calc(var(--bottom) + 50px)}
+ .fb-season .ss-mission{margin-top:1.2vh;padding:.48em 1em .45em .65em;gap:.29em}
+ .fb-season .ss-mission .f-command{padding:.56em .74em;gap:.61em}
+ .fb-season .ss-dock{justify-content:space-between;background:#051826dc}
+ .fb-season .ss-dock button{flex:1;padding:.65em .4em}
+ .fb-season .ss-mission h2{font-size:1em}
+ .fb-season .ss-mission .ss-caption{font-size:.81em}
+ .fb-season .fb-hud>.ss-facts{font-size:.85em;padding:.36em .66em;gap:.65em}
+ .fb-season .fb-hud .f-time span{max-width:7em}
+ .fb-season .fb-practice .f-record-actions{width:39vw;bottom:var(--bottom)}
+ .fb-season .fb-practice .film-buttons .f-command{padding:.38em .65em}
+ .fb-season .ss-travel{top:calc(var(--top) + var(--hit) + .5em)}
+ .fb-season .walk-doors{bottom:calc(var(--bottom) + var(--hit) + .24em)}
+ .fb-season .ss-talks{top:calc(var(--top) + var(--hit) + .2em)}
+}
+@media(orientation:landscape) and (max-width:740px){
+ .fb-season .ss-split{gap:2.15vw}
+ .fb-season .ss-split .ss-story h2{font-size:1.5em}
+ .fb-season .fb-hud>.ss-facts{font-size:.82em;display:grid;grid-template-columns:1fr 1fr;gap:0 1.3em}
+ .fb-season .ss-mission{max-width:47vw}
+ .fb-season .ss-near{flex-direction:column;gap:.41em}
+ .fb-season .ss-near .f-command{font-size:.94em;padding:.45em .7em}
+ .fb-season .ss-mission .ss-switch .fb-icon,.fb-season .ss-dock button .fb-icon{display:none}
+ .fb-season .ss-dock button{font-size:.94em}
+ .fb-season .ss-map{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+ .fb-season .ss-person .ss-hero{width:15vw}
+ .fb-season .ss-peer small{font-size:.82em}
+ .fb-season .ss-transfer{gap:.55em}
+ .fb-season .ss-teamlist .ss-peer :is(.ss-face,.ss-monogram){display:none}
+ .fb-season .rank-list li{gap:.43em}
+ .fb-season .ss-story>.f-command{margin:.15em}
+ .fb-season .ss-board .ss-facts b{font-size:1.09em}
+ .fb-season .ss-review{font-size:.75em;max-width:44vw}
+ .fb-season .ss-steps{gap:.46em}
+ .fb-season .ss-steps .f-command{gap:.6em}
+ .fb-season .f-booth .track button:first-child{gap:.5em}
+ .fb-season .f-dialogue .f-command{padding:.46em .58em}
+ .fb-season .ss-advice{max-height:24vh}
+}
+@media(forced-colors:active){
+ .fb-season [aria-pressed=true],.fb-season .rank-list li.is-player{outline:2px solid Highlight;outline-offset:-3px}
+}
+
+.fb-season .f-sign{align-self:flex-start}
+.fb-season .ss-transfer label{min-height:46px}
+.fb-season .fb-view.fb-hud~.fb-toast{top:calc(var(--top) + var(--hit) + .6em);left:auto;right:var(--right);max-width:41vw;transform:none}
+.fb-season .ss-person .ss-story{height:100%;overflow:hidden}
+.fb-season .ss-person .ss-description{flex:0 1 auto;min-height:0;overflow:auto;padding-right:.5em}
+.fb-season .ss-person .ss-description p{margin-top:.4em}
+.fb-season .ss-person .ss-description blockquote{margin-top:.8em}
+.fb-season .ss-person .ss-story>.gold{margin:.2em .4em}
+.fb-season :is(.ss-calendar,.ss-ending,.ss-team) .ss-story .ss-actions{position:sticky;bottom:-.5em;
+ padding:.48em .38em;background:linear-gradient(180deg,#081c2bd6,#091f30 36%);z-index:1}
+.fb-season .ss-calendar .ss-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fb-season .ss-calendar .ss-actions .f-command{min-width:0}
+@media(orientation:landscape) and (max-height:560px),(max-width:940px){
+ .fb-season .f-dialogue{--dialog-base:calc(var(--hit) + .26em)}
+ .fb-season .fb-modal[open]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.9em;row-gap:.29em;width:min(93vw,720px)}
+ .fb-season .fb-modal :is(header,.f-preferences){grid-column:1/-1}
+ .fb-season .fb-modal:has(.ss-transfer) .ss-transfer{grid-row:3;grid-column:1}
+ .fb-season .fb-modal:has(.ss-transfer) footer{grid-row:3;grid-column:2}
+ .fb-season .fb-modal p{font-size:.81em}
+ .fb-season .fb-modal:not(:has(.ss-transfer)) :is(footer,p){grid-column:1/-1}
+ .fb-season .fb-modal footer .f-command{padding:.5em .78em;gap:.48em}
+ .fb-season .ss-advice{max-height:32vh;padding:.52em .75em;font-size:.95em}
+ .fb-season .ss-calendar .ss-story{padding-top:0}
+ .fb-season .ss-calendar .ss-story p{font-size:.9em;line-height:1.41}
+ .fb-season .ss-calendar .ss-story .ss-facts{gap:.27em .82em;font-size:.8em}
+}
+@media(orientation:landscape) and (max-height:350px){
+ .fb-season .fb-modal[open]{width:94vw;max-height:96dvh}
+ .fb-season .ss-split .ss-actions{gap:.32em}
+ .fb-season .ss-calendar .ss-story{gap:.36em}
+ .fb-season .ss-split .ss-story h2{font-size:1.36em}
+}

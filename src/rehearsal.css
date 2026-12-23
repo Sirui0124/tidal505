@@ -1,0 +1,125 @@
+.fb-season .ear-entry {
+  position:absolute;right:var(--right);bottom:var(--bottom);z-index:3;
+  display:flex;align-items:center;gap:.6em;font-size:.88em;max-width:50vw
+}
+.fb-season .ear-entry .line {border-color:#9cdeda66;background:#0b2435d9}
+.fb-season .ear-entry small {color:var(--ice)}
+.fb-season .f-enter [data-earphone] small {font-size:.66em;margin-top:.38em}
+.fb-season .ear {
+  box-sizing:border-box;margin:auto;width:100%;height:100%;max-width:100%;max-height:100%;
+  border:0;padding:0;color:#f7f4e8;overflow:hidden;line-height:1.6;
+  background:linear-gradient(110deg,#061526ef 15%,#0b2737e8 56%,#0a2036f7),url(../assets/opening-r02.png) center/cover;
+  font-size:clamp(15px,1.35vw,23px)
+}
+.ear[open]{display:grid;grid-template-rows:auto auto 1fr}
+.ear::backdrop {background:#071929}
+.fb-season .ear header,.ear header div,.ear-tools,.ear-line,.ear-row,.ear-tags {
+  display:flex;gap:.75em;align-items:center
+}
+.fb-season .ear header {padding:.55em var(--right) .55em var(--left);justify-content:space-between;border-bottom:1px solid var(--rule)}
+.ear header b {letter-spacing:.15em}
+.ear header span,.ear small,.ear label {color:var(--ice);letter-spacing:.08em}
+.ear small {display:block;font-size:.87em}
+.fb-season .ear :is(button,select,input:not([type=range])) {
+  font:inherit;line-height:1.48;color:inherit;background:#103448;border:1px solid #91dee455;
+  min-height:42px;border-radius:9px;padding:.6em .84em;text-align:left;font-weight:560
+}
+.fb-season .ear select {max-width:40vw}
+.fb-season .ear input[type=range] {accent-color:#ffdf76;min-width:40px;flex:1;cursor:pointer}
+.fb-season .ear :is(button:hover,button:focus-visible,select:hover) {background:#245064;border-color:var(--sky)}
+.fb-season .ear button.primary {background:var(--gold);border-color:var(--gold);color:#0a2032;font-weight:720}
+.fb-season .ear button.primary:hover {background:#fff2b6}
+.fb-season .ear :is(header,.ear-tools) :is(button,select) {font-size:.9em;padding:.4em .8em}
+#ear-warning:not(:empty) {padding:.4em var(--left);background:#542023;color:#fff}
+.ear-page {
+  display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,4vw,72px);min-height:0;
+  padding:var(--top) var(--right) var(--bottom) var(--left);width:min(100%,1650px);margin-inline:auto!important
+}
+.ear-page>* {
+  display:flex;flex-direction:column;min-height:0;min-width:0;gap:.84em;overflow:auto;
+  overscroll-behavior:contain;touch-action:pan-y;padding:.9em .75em
+}
+.ear-page>*>* {flex-shrink:0}
+.ear-page>:first-child:not(aside)>*:first-child {margin-top:auto}
+.ear-page>:first-child:not(aside)>*:last-child {margin-bottom:auto}
+.ear-inset {
+  position:relative;align-self:center;width:min(100%,65vh);aspect-ratio:16/9;
+  overflow:hidden;border-radius:12px;background:#0a2133;box-shadow:0 0 0 1px #ccf9ff27
+}
+.ear-inset canvas {display:block;width:100%;height:100%}
+.ear-inset span {position:absolute;inset:44% 0 auto;text-align:center;color:var(--ice)}
+.ear[data-mode=practice] .ear-inset {width:min(100%,50vh)}
+.ear-page aside {background:#051526a8;border-radius:18px;border:1px solid #ccf9ff2b;padding:1.5em}
+.fb-season .ear-page h2 {font-size:clamp(27px,3.25vw,62px);line-height:1.22;font-weight:720;letter-spacing:.035em}
+.ear-page h2[tabindex="-1"]:focus {outline:none}
+.fb-season .ear-page h3 {margin:0;font-size:1.3em;line-height:1.32}
+.ear-page p {color:#d0e2e8;font-size:.96em;line-height:1.8}
+.ear-page hr {border:0;border-top:1px solid var(--rule);width:100%}
+.ear-page .ear-tags {flex-wrap:wrap;gap:.45em}
+.ear-page .ear-chip {border-radius:4px;padding:.29em .6em;font-size:.83em;color:#e1f9f3;background:#55a8b33d}
+.ear-page .ear-row {justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:.48em}
+.ear-page .ear-row b {color:var(--gold);text-align:right}
+.fb-season .ear-page .ear-cast {display:flex;gap:.78em;align-items:center;width:100%}
+.ear-page .ear-cast>*:last-child {margin-left:auto}
+.ear-page .ear-number {width:3.1em;height:3.1em;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--ice);font-size:.84em;flex:none}
+.ear-page .ear-line {background:#25465a77;padding:.75em;border-radius:10px}
+.ear-page .ear-ranking {display:grid;grid-template-columns:2em 1fr 1.1fr .7fr;gap:.4em;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule);padding:.4em}
+.ear-ranking :last-child {text-align:right}
+.ear-ranking.self {background:#1c5860}
+.ear-ranking.cutoff {color:var(--gold);border-left:3px solid var(--gold)}
+.ear-pick {display:flex;gap:.46em;align-items:stretch}
+.ear-pick button:first-child {flex:1}
+.ear .ear-pick button+button {color:var(--ice)}
+.ear-page .ear-row {gap:.6em}
+.ear-page .ear-row span {min-width:3em}
+.ear-page .ear-row b {flex:1}
+.ear .ear-seats {display:grid;grid-template-columns:repeat(3,1fr);gap:.56em}
+.ear .ear-seats b {background:#2350647a;padding:.45em;border-radius:7px;font-size:.95em}
+.ear .ear-seats b:first-child {color:var(--gold);grid-column:span 2;border:1px solid #ffdf7677}
+.ear .ear-seats b.self {background:#296961}
+.ear .ear-pick button {font-size:.93em}
+.fb-season .ear-page blockquote {border-left:3px solid var(--gold);padding:.35em 1em;font-size:1.24em}
+.ear-page.directory {grid-template-columns:minmax(300px,.87fr) 1.3fr}
+.ear-page.directory aside {overflow:hidden}
+#ear-list {overflow:auto;min-height:0;flex:1;display:grid;gap:.44em;align-content:start}
+.ear-stage {display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#040e18}
+.ear-film {position:relative;overflow:hidden;display:grid;place-items:center;container-type:size}
+.ear-film canvas {display:block;max-height:100%;max-width:100%;width:min(100vw,177.77cqh);aspect-ratio:16/9;height:auto}
+.ear-film #ear-loading {position:absolute;top:44%;text-align:center;color:var(--ice)}
+.ear-console {background:#0a2031;padding:.45em var(--left);display:grid;gap:.43em}
+.ear-console .ear-tools {gap:.55em}
+.ear-tools #ear-lyric {flex:1;color:var(--gold);text-align:center}
+.ear-tools time {min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-height:550px),(max-width:860px) {
+  .fb-season .ear {font-size:14px}
+  .ear-page {gap:1em;padding:1em}
+  .ear-page aside {padding:.78em}
+  .ear-page>* {gap:.63em}
+  .ear-page.directory {grid-template-columns:minmax(240px,1fr) 1.12fr}
+  .fb-season .ear header,.ear-console {padding:.3em .85em}
+  .ear-console,.ear-console .ear-tools {gap:.32em}
+  .fb-season .ear :is(header,.ear-tools) :is(button,select) {min-height:32px;padding:.3em .55em}
+  .fb-season .ear-entry {font-size:.82em}
+}
+@media(min-width:561px) and (max-height:550px) {
+  .ear:is([data-mode=arrival],[data-mode=practice]) .ear-page {padding-block:.55em}
+  .ear:is([data-mode=arrival],[data-mode=practice]) article {gap:.36em;padding-block:0}
+  .ear-inset {width:min(100%,55vh)}
+  .ear[data-mode=practice] .ear-inset {width:min(100%,45vh)}
+  .ear-inset ~ .ear-line {padding:.36em .52em;gap:.6em;line-height:1.45}
+  .ear-inset ~ .ear-line :is(small,p) {display:inline;line-height:1.45}
+  .ear-inset ~ .ear-line small {margin-right:.6em}
+  .ear-inset ~ .ear-line .ss-face {width:2.25em;height:2.7em}
+}
+@media(max-width:560px) {
+  .ear-page,.ear-page.directory {display:block;overflow:auto}
+  .ear-page>* {overflow:visible}
+  .ear-page.directory aside {max-height:38vh}
+  .ear-tools {flex-wrap:wrap}
+  .ear-tools #ear-lyric {flex-basis:45%;order:2}
+  .ear-tools b {display:none}
+  .fb-season .ear header {flex-wrap:wrap;gap:.3em}
+  .fb-season .ear header div {flex-wrap:wrap;gap:.35em}
+  .fb-season .ear header .f-brand {font-size:1em}
+  .fb-season .ear header button {padding:.24em .44em}
+}

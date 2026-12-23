@@ -1,0 +1,5 @@
+505 S5 / private acceptance. Thirteen original fictional adult characters from the private studio references for this production.
+Face topology based on MediaPipe canonical_face_model.obj, The MediaPipe Authors, licensed under Apache License 2.0.
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Modified for 505 by reprojecting, resculpting and subdividing the surface, cutting eye and mouth apertures, attaching a complete skull and ears, creating original UV layout and facial morph targets.
+Mesh generation, skeleton, clothing, hair, motion clips and procedural fabric textures are made for the 505 internal candidate. The MediaPipe landmark detector is an offline build tool. It is not included in the game.

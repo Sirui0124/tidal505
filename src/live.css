@@ -1,0 +1,185 @@
+/* Controls on the common real-time stage. */
+.fb-season #room3d{cursor:grab;touch-action:none}
+.fb-season #room3d:active{cursor:grabbing}
+.fb-season #walk-map{cursor:crosshair;touch-action:manipulation}
+/* A fixed tap target during travel. Only collapse the generic direction hint
+   once the player starts walking. Keep exits, route status and errors visible. */
+.fb-season .ss-travel.ss-dance-map{width:clamp(100px,min(16vw,24vh),192px);padding:5px}
+.fb-season .ss-dance-map.moving #walk-guide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(orientation:landscape) and (max-width:1024px), (orientation:landscape) and (max-height:480px){
+  .fb-season .ss-dance-map ~ .ss-talks{max-width:calc(50vw - var(--right) - 38px);gap:.3em}
+  .fb-season .ss-dance-map ~ .ss-talks .f-command{padding-inline:.64em}
+  .fb-season .ss-dance-map ~ .ss-steps{width:100%}
+  .fb-season .ss-dance-map ~ .ss-steps #walk-step{margin-right:auto}
+}
+@media(orientation:landscape) and (max-width:740px){
+  .fb-season .ss-dance-map ~ .ss-talks .fb-icon{display:none}
+  .fb-season .ss-dance-map ~ .ss-talks .f-command{padding-inline:.53em}
+}
+/* Short views put the fixed map clear of a teammate crossing the far left.
+   Keep the hint beside it so named routes never push the map while tapping. */
+@media(orientation:landscape) and (max-height:660px){
+  .fb-season .ss-travel.ss-dance-map{top:auto;bottom:calc(var(--bottom) + var(--hit) + .85em)}
+  .fb-season .ss-travel.ss-dance-map:not(.moving) #walk-guide{
+    position:absolute;left:100%;bottom:0;width:max-content;max-width:min(22vw,164px);text-wrap:balance;margin:0;
+    padding:.42em .55em;line-height:1.3;background:#051825de
+  }
+}
+.fb-season .walk-doors .near{outline:2px solid var(--gold)}
+.fb-season .f-loading:empty{display:none}
+.fb-season .stage-status{pointer-events:none}
+.fb-season .fb-view .f-room-canvas,.fb-season .fb-view .show-canvas{max-width:100%}
+.fb-season .ss-review{pointer-events:none}
+.fb-season .fb-hud .f-time span.hud-counter{display:flex;align-items:baseline;gap:.36em;max-width:min(17.6vw,16em);overflow:visible}
+.fb-season .fb-hud .hud-counter b{font-weight:inherit;max-width:10.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-season .fb-hud .hud-counter time{flex:none;font:inherit;white-space:nowrap}
+@media (max-width:700px){.fb-season .fb-hud .f-time span.hud-counter{max-width:min(18.5vw,8.1em);gap:.2em}}
+
+/* Protect the face above the script even at 568 x 320 in the large type setting. */
+@media (orientation:landscape) and (max-height:390px), (orientation:landscape) and (max-width:740px){
+  .fb-season :is(.fb-songs,.fb-practice) .f-brief{display:block;padding-left:.72em;font-size:.84em}
+  .fb-season .fb-songs .f-record-actions{
+    bottom:var(--bottom);width:41vw;max-width:41vw;
+    grid-template-columns:minmax(0,1fr) auto;gap:.43em .55em;align-items:center;
+  }
+  .fb-season .fb-songs .f-record-actions .ss-advice{grid-column:1/-1;max-height:29.75vh}
+  .fb-season .fb-songs .f-record-actions>.f-command{gap:.5em;padding:.52em .83em;white-space:nowrap}
+  .fb-season .fb-songs .f-record-actions>small{
+    min-width:0;max-width:100%;justify-self:start;white-space:nowrap;overflow:auto;
+    padding:.53em .63em;scrollbar-width:thin;line-height:1.35;
+  }
+}
+@media (orientation:landscape) and (max-width:600px){
+  .fb-season :is(.fb-songs,.fb-practice) .f-brief{font-size:.78em}
+  .fb-season .fb-songs .f-record-actions{bottom:max(2.7dvh, env(safe-area-inset-bottom,0px))}
+  .fb-season .fb-songs .f-record-actions>.f-command{gap:.45em;padding-inline:.66em}
+}
+/* The practice note shares the existing controls' column and never masks the lyric pane. */
+.fb-season .ss-advice[hidden]{display:none}
+.fb-season .fb-practice .ss-advice{max-height:min(6.1em,22vh);line-height:1.47}
+.fb-season .fb-practice .f-record-actions{grid-template-rows:minmax(0,auto) auto;max-height:61vh}
+.fb-season .fb-practice .f-record-actions .film-buttons{grid-row:2}
+@media(orientation:landscape) and (max-height:390px){
+  .fb-season .fb-practice .ss-advice{max-height:min(7.1em,31.6dvh);padding:.4em .68em;line-height:1.4}
+  .fb-season .fb-practice .f-record-actions{max-height:65dvh}
+  .fb-season .fb-practice .f-record-actions:has(.film-buttons>:nth-child(5)){max-height:65vh}
+}
+
+
+/* Place the fade against the actual copy, leaving fingers and cuffs outside the text band. */
+.fb-season.fb-cinema :is(.fb-dialogue,.fb-activity) .f-dialogue::before{
+  top:-10.5vh;
+  background:linear-gradient(180deg,transparent 0,#07182726 3vh,#071827a8 9.7vh,#071827d6 14vh,#051524fa 100%)
+}
+.fb-season.fb-cinema .fb-performance::after{
+  background:linear-gradient(180deg,#021222af,transparent 24%,transparent 73%,#03132236 81%,#031322d2 92%,#06121ff0)
+}
+.fb-season.fb-cinema .f-stage-lyric:not(:empty)::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-.75em -1.5em;
+  background:radial-gradient(ellipse closest-side,#020b158a,#020b1566 65%,transparent);
+}
+@media(max-height:470px){
+  .fb-season.fb-cinema .fb-performance::after{
+    background:linear-gradient(180deg,#021222af,transparent 25%,transparent 63%,#03132270 77%,#031322e5 92%,#06121ffa)
+  }
+}
+
+
+/* Winner camera. Names follow the projected mark for every aspect ratio. */
+.fb-season .ss-face .s5-studio{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#8693a4}
+.fb-season .ss-face .s5-studio>img{position:absolute;display:block;top:-1%;left:0;width:200%;height:auto;max-width:none;pointer-events:none}
+.fb-season .ss-face .s5-studio>img[data-side="1"]{left:-100%}
+.fb-season .s5-curtain{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(0deg,#06131dfc 0%,#061823ea 16%,#08172691 31%,transparent 46%);pointer-events:none}
+.fb-season .s5-curtain .s5-finalists{margin:0 auto;height:9vh;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));
+ align-items:center;width:min(85vw,151vh);gap:0;z-index:1}
+.fb-season .s5-finalists li{display:flex;align-items:baseline;justify-content:center;gap:.45em;
+ font-size:clamp(12px,1.32vw,23px);white-space:nowrap;color:white;text-shadow:0 2px 5px #04162d}
+.fb-season .s5-finalists li b{max-width:8.3em;text-overflow:ellipsis;overflow:hidden}
+.fb-season .s5-finalists i{font:italic 600 1.17em "Avenir Next",Arial,sans-serif;color:#a6ece3}
+.fb-season .s5-finalists li[data-rank="1"] i{color:var(--gold)}
+.fb-season .s5-finalbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:21vh;
+ padding:1.5vh var(--right) var(--bottom) var(--left);gap:2.4vw;pointer-events:auto;box-shadow:inset 0 1px #dfedff3d}
+.fb-season .s5-finalbar article{max-height:17.5vh;font-size:clamp(13px,1.19vw,23px);line-height:1.45}
+.fb-season .s5-end-title{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.fb-season .s5-end-title h2{margin:0;font-size:1.62em;font-weight:640;color:#fffbf3}
+.fb-season .s5-finalbar p{margin:.2em 0;color:#dbe8ee}
+.fb-season .s5-finalbar blockquote{color:#fcde94}
+.fb-season .s5-finalbar .ss-actions{margin:0;gap:.52em;justify-content:flex-end}
+@media(max-height:490px),(max-width:850px){
+ .fb-season .s5-finalbar{grid-template-columns:minmax(0,1fr) minmax(244px,42vw);padding:1.1vh var(--right) 1.9vh var(--left);min-height:25vh;gap:1.6vw}
+ .fb-season .s5-finalbar article{max-height:21.8vh;font-size:12px}
+ .fb-season .s5-end-title h2{font-size:1.28em}
+ .fb-season .s5-finalbar .ss-actions{gap:5px;flex-wrap:nowrap}
+ .fb-season .s5-finalbar .ss-actions button{padding-inline:1.1vw;min-width:0;white-space:nowrap}
+ .fb-season .s5-finalbar .ss-actions .fb-icon{display:none}
+ .fb-season .s5-finalists li{font-size:clamp(11px,1.6vw,14px);gap:.24em}
+ .fb-season .s5-finalists li b{max-width:11.2vw}
+ .fb-season .s5-curtain .s5-finalists{height:8.7vh}
+}
+@media(min-aspect-ratio:2/1){.fb-season .s5-curtain .s5-finalists{width:169vh}}
+@media(max-aspect-ratio:5/4){.fb-season .s5-finalbar{grid-template-columns:1fr;gap:1vh}
+ .fb-season .s5-finalbar .ss-actions{justify-content:flex-start}}
+
+
+/* 只调整校园横屏的任务卡。保留按钮大小、选择与触控区域。 */
+@media (orientation:landscape) and (max-height:440px) {
+  .fb-season .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission {
+    grid-template-columns:minmax(0,max-content) max-content;
+    grid-template-rows:auto auto;
+    max-width:calc(100vw - var(--left) - var(--right));
+    align-items:center;
+    gap:.08em 1em;
+    padding-block:3px;
+  }
+  .fb-season.fb-large .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission {
+    margin-top:calc(1.2vh + 9px);
+    row-gap:0;
+    padding-block:1px;
+  }
+  .fb-season .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission > div {
+    grid-column:2;
+    grid-row:1 / 3;
+  }
+  /* 近景对谈时，左侧人物的头顶比常态更靠近上沿。任务卡与右侧操作共用下方基线。 */
+  .fb-season .fb-hud:has(.f-live canvas[data-camera="talk"]) .ss-mission {
+    position:absolute;
+    left:var(--left);
+    bottom:calc(var(--bottom) + var(--ss-hit) + 1em);
+  }
+}
+
+/* 海窗走廊采用近景对话构图。宽屏下把任务卡移到操作栏上方，留出两人的发顶。 */
+@media (min-height:441px) {
+  .fb-season .fb-hud:has(.f-live canvas[data-camera="talk"]) .ss-mission {
+    position:absolute;
+    left:var(--left);
+    bottom:calc(var(--bottom) + var(--ss-hit) + 1em);
+  }
+}
+
+
+/* 横向平板和低矮窗口把曲目信息与操作排成两栏。按钮仍使用原来的字号与点击面积。 */
+@media (orientation:landscape) and (min-height:441px) and (max-height:700px) {
+  .fb-season .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission {
+    grid-template-columns:minmax(0,max-content) max-content;
+    grid-template-rows:auto auto;
+    max-width:calc(100vw - var(--left) - var(--right));
+    align-items:center;
+    gap:.12em 1.1em;
+    padding-block:.42em;
+    margin-top:1.4vh;
+  }
+  .fb-season .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission > div {
+    grid-column:2;
+    grid-row:1 / 3;
+  }
+}
+@media (min-height:701px) and (max-height:900px) {
+  .fb-season .fb-hud:not(:has(.f-live canvas[data-camera="talk"])) .ss-mission {
+    margin-top:1.7vh;
+    gap:.32em;
+    padding-block:.62em;
+  }
+}
+

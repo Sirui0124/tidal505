@@ -1,0 +1,7 @@
+/* Keep the whole score line above the four actions on short screens. */
+@media (orientation:landscape) and (max-height:420px){
+ .fb-season .ss-calendar .ss-story{gap:.25em;padding-block:0}
+ .fb-season .ss-calendar .ss-story .ss-facts{gap:.24em .45em;justify-content:space-between}
+ .fb-season .ss-calendar .ss-story .ss-facts li{gap:.23em}
+ .fb-season .ss-calendar .ss-story .ss-actions{position:static;padding:.16em 0 0;background:none}
+}
