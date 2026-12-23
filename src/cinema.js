@@ -41,10 +41,6 @@
         <p>潮声起了。<br>这一回，换我先唱。</p>
         <div class="f-enter"><button class="f-command gold" data-earphone type="button"><span>进入第五季<small>101 人入营　·　11 席成团</small></span>${i('arrow')}</button></div>
       </section>
-      <div class="ear-entry">
-        ${d.resume?cmd('reset','重开旧版',{style:'quiet',ico:'again'}):''}
-        ${cmd(d.resume?'resume':'start',d.resume?'继续旧版试玩':'旧版试玩',{info:d.resume||'13 人　·　保留原进度'})}
-      </div>
       <footer class="f-sign"><span><i></i>潮声台</span><b>SEASON 05</b></footer>`
   }
   function profile(d,p){

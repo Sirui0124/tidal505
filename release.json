@@ -1,7 +1,7 @@
 {
   "game": "潮汐505",
   "schema": 1,
-  "release": "a7237b952162bc001728",
+  "release": "31bc2c99b2acafb94e7f",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -308,8 +308,8 @@
       "sha256": "0a2ca11451db22f326f4d5be639ed4e476e8ce2cd03b013dd113cad1f28e27c3"
     },
     "index.html": {
-      "bytes": 1321,
-      "sha256": "08867177711c7427f37e8ff209e85c288aaf3b7f18f93ceabcbb53a0c15c1ac9"
+      "bytes": 1345,
+      "sha256": "75e99b52cee5c24550540a8add8df0b65fc7e1e5f4a205710e2fe0b1b418b9ac"
     },
     "licenses/CC0-1.0.txt": {
       "bytes": 7048,
@@ -336,8 +336,8 @@
       "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
     },
     "play.html": {
-      "bytes": 1321,
-      "sha256": "08867177711c7427f37e8ff209e85c288aaf3b7f18f93ceabcbb53a0c15c1ac9"
+      "bytes": 1345,
+      "sha256": "75e99b52cee5c24550540a8add8df0b65fc7e1e5f4a205710e2fe0b1b418b9ac"
     },
     "src/VoiceEnvelopes.js": {
       "bytes": 95348,
@@ -356,8 +356,8 @@
       "sha256": "6888fddc91e016fc0ba547539398f8858793205dbc647fd2296072ce13156c28"
     },
     "src/cinema.js": {
-      "bytes": 11959,
-      "sha256": "4180d2a82b047f307bc7915f61c273ab4f4725cfa4e94bc78004c9e33aef699e"
+      "bytes": 11701,
+      "sha256": "b1818173a025278b4840895a6a5c0f5a513c8e9a3f4ba91cd6b03ab9fb0244b1"
     },
     "src/control.js": {
       "bytes": 17207,
@@ -392,8 +392,8 @@
       "sha256": "664d9db00986ec83db868838907f6b0bb5e59b1b304c717f1829bb07b5decb15"
     },
     "src/season.bundle.js": {
-      "bytes": 153055,
-      "sha256": "4c539949decfddc35189e73cc6f502e44cf154689d15b9c9d93deac27c042182"
+      "bytes": 97494,
+      "sha256": "ce233cd12f12a2492a515309bdc7961d4962ea3fdfdf7dcd9b5aa798be46260a"
     },
     "src/season.css": {
       "bytes": 17837,
@@ -404,5 +404,5 @@
       "sha256": "890dbb7efe8d9f311ef815bb0227a15e3e1b5dde475edc63920b53994bb16025"
     }
   },
-  "totalBytes": 558347715
+  "totalBytes": 558291944
 }
