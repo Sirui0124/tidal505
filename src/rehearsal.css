@@ -1,9 +1,3 @@
-.fb-season .ear-entry {
-  position:absolute;right:var(--right);bottom:var(--bottom);z-index:3;
-  display:flex;align-items:center;gap:.6em;font-size:.88em;max-width:50vw
-}
-.fb-season .ear-entry .line {border-color:#9cdeda66;background:#0b2435d9}
-.fb-season .ear-entry small {color:var(--ice)}
 .fb-season .f-enter [data-earphone] small {font-size:.66em;margin-top:.38em}
 .fb-season .ear {
   box-sizing:border-box;margin:auto;width:100%;height:100%;max-width:100%;max-height:100%;
@@ -123,3 +117,8 @@
   .fb-season .ear header .f-brand {font-size:1em}
   .fb-season .ear header button {padding:.24em .44em}
 }
+
+.tide-progress{display:grid;gap:.65rem;margin-top:1rem}
+.tide-world[open]{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;inset:0;background:#081422;overflow:hidden}
+.tide-world iframe{display:block;width:100%;height:100%;border:0}
+.tide-world::backdrop{background:#06111e}

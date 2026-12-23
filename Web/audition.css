@@ -1,0 +1,286 @@
+/* 仅全曲试听。所有数值都由原播放器和排练流程提供。 */
+/* 仅外观。尺寸、内容、排列、字体与交互区域由共用版式管理。 */
+[data-skin=sea] #prompt.audition {
+ --tone:15 37 55; --ink:#f6fbff; --accent:#a1f6ea;
+ --onAct:#0b3541; --rail:#72d8cb;
+ --liner:#a7ede5; --focus:#7de8dd;
+ --halo:#85e6e142; --bg:#142638;
+}
+[data-skin=day] #prompt.audition {
+ --tone:239 246 252; --ink:#142e45; --accent:#115777;
+ --onAct:#f5fcff; --rail:#256687;
+ --liner:#567b97; --focus:#004e82;
+ --halo:#90aed744; --bg:#edf4f8;
+}
+[data-skin=gold] #prompt.audition {
+ --tone:14 23 38; --ink:#fff9f0; --accent:#f6d69f;
+ --onAct:#28202a; --rail:#d2b283;
+ --liner:#ddbe91; --focus:#e6c998;
+ --halo:#f9bf7038; --bg:#101a2c;
+}
+[data-skin=dusk] #prompt.audition {
+ --tone:49 40 64; --ink:#fff9ff; --accent:#ffd6e9;
+ --onAct:#392540; --rail:#edc7e3;
+ --liner:#dfcfe7; --focus:#fabddd;
+ --halo:#f5b7eb42; --bg:#352e4a;
+}
+/* 只改外轮廓和装帧。主题不改变正文、操作坐标、字号或命中区域。 */
+#prompt.audition{
+ --star:polygon(50% 0,59% 39%,100% 50%,59% 60%,50% 100%,40% 60%,0 50%,40% 39%);
+ --keyEdge:linear-gradient(130deg,#fffe,#a3b0b95c 57%,#fff);
+ --keyShape:none;--keyCorner:0px;
+ --silver:repeating-radial-gradient(transparent 0 .16cqw,#fff5 .17cqw .21cqw,#10243a30 .22cqw .26cqw),conic-gradient(from 14deg,#718799,#effcfe 11%,#9aaeba 18%,#ecfbff 22%,#8396ac 30%,#c9e7ed 41%,#fff 48%,#adc6d2 57%,#e0eff9 64%,#7d96a2 71%,#b0cbcc 86%,#f8fdfe 93%,#718799);
+}
+[data-skin=sea] #prompt.audition{
+ --keyShape:polygon(5.6% 0,100% 0,94.4% 100%,0 100%);
+ --keySurface:linear-gradient(133deg,transparent 11%,#fff6 30%,transparent 51%),linear-gradient(108deg,#89bdbd,#d1f7ed 50%,#94cbcd);
+}
+[data-skin=day] #prompt.audition{
+ --keyCorner:10cqw;--keySurface:linear-gradient(#477690,#214f6d 55%,#386582);
+ --keyEdge:linear-gradient(155deg,#fff,#74a1b9,#fff);
+}
+[data-skin=gold] #prompt.audition{
+ --keyShape:polygon(0 .74cqw,.74cqw 0,100% 0,100% calc(100% - .74cqw),calc(100% - .74cqw) 100%,0 100%);
+ --keySurface:repeating-linear-gradient(110deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(113deg,#dcbb8e,#f9e8cb 49%,#d3af81);
+ --keyEdge:linear-gradient(138deg,#ffdfbe,#f6d69f 41%,#fffce3);
+}
+[data-skin=dusk] #prompt.audition{
+ --keyCorner:3.6cqw .64cqw 3.6cqw .64cqw;--keyEdge:linear-gradient(127deg,#f6affc,#fff 50%,#ffe7cf 94%);
+ --keySurface:radial-gradient(ellipse at 72% 110%,#ffdadb,transparent 60%),linear-gradient(123deg,#d3b9e3,#ffecfa 48%,#bea8dc);
+}
+[data-skin=sea] #prompt.audition .wave .sail,[data-skin=day] #prompt.audition .wave .sun,[data-skin=gold] #prompt.audition .wave .radio,[data-skin=dusk] #prompt.audition .wave .halo{display:block}
+
+#app #prompt.audition{
+ --normal:calc(max(16px,min(1.32vw,2.34667dvh))*var(--zoom,1));
+ --display:min(2.76vw,4.90667dvh);--row-gap:.58cqw;
+ --line:color-mix(in srgb,var(--liner) 28%,transparent);
+ --sub:color-mix(in srgb,var(--ink) 76%,var(--bg));
+ width:min(100%,177.77778dvh);height:100%;margin:auto;container-type:inline-size;
+ display:grid;grid-template-columns:34.32% 48.68%;grid-template-rows:minmax(0,1fr) auto;
+ justify-content:center;column-gap:5%;align-items:center;padding-block:min(3vw,5.33dvh);
+ isolation:isolate;overflow:visible;pointer-events:auto;line-break:strict;
+ font:400 var(--normal)/1.5 var(--ui-type);font-synthesis:none;font-variant-numeric:tabular-nums;
+ color:var(--ink);text-shadow:0 .05em .25em rgb(var(--tone)/.92)
+}
+/* 保留所在场景，遮罩跟随视口。超宽屏上的操作区仍按 16:9 居中。 */
+#prompt.audition::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;
+ backdrop-filter:blur(.94cqw) saturate(.8);-webkit-backdrop-filter:blur(.94cqw) saturate(.8);
+ background:radial-gradient(ellipse 55% 93% at 73% 49%,rgb(var(--tone)/.81) 17%,rgb(var(--tone)/.62) 52%,transparent 92%),
+ radial-gradient(ellipse 44% 48% at 24% 81%,rgb(var(--tone)/.67),transparent 95%),
+ radial-gradient(ellipse at 14% 23%,var(--halo),transparent 58%),
+ linear-gradient(125deg,rgb(var(--tone)/.43),rgb(var(--tone)/.55))
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #prompt.audition::before{background-color:rgb(var(--tone)/.8)}
+}
+#prompt.audition .body{display:contents}
+#prompt.audition svg:where(:not(.recordCover,.tonearm,.stageArt)){width:1.16em;height:1.16em;stroke-width:1.65}
+#prompt.audition .heading{font:600 var(--display)/1.42 var(--ui-type);letter-spacing:.05em;margin:0}
+#prompt.audition .heading svg.wave{width:8.5cqw;height:1.44cqw;stroke:var(--liner);stroke-width:1.45;opacity:.9;margin-left:1.22cqw;color:var(--accent)}
+#prompt.audition .wave g{display:none}
+#prompt.audition :focus-visible{outline:2px solid var(--focus);outline-offset:.2em}
+#prompt.audition .discRow,#prompt.audition .jumpCuts button{font:inherit;color:inherit;letter-spacing:0}
+#prompt.audition .discRow :is(time,.slash){color:var(--ink)}
+#prompt.audition .discRow button,#prompt.audition .jumpCuts button{
+ min-height:max(32px,1.7em);padding:0;font:inherit;background:none;text-shadow:inherit;color:var(--ink)
+}
+#prompt.audition .discRow .discPlay{min-width:0;color:var(--accent)}
+#prompt.audition .switchSong{width:1.4em;height:auto}
+#prompt.audition .jumpCuts{margin:0}
+#prompt.audition .jumpCuts button{color:var(--sub)}
+#prompt.audition .playFace button:hover{color:var(--accent);filter:drop-shadow(0 0 .35em var(--accent))}
+#prompt.audition .playHead::-moz-range-thumb{background:var(--accent)}
+#prompt.audition .reply{width:auto;min-height:0;font:inherit;pointer-events:auto}
+#prompt.audition .reply.back::before{display:none}
+#prompt.audition .reply.back:is(.on,:hover,.pressed){color:var(--accent);text-shadow:inherit}
+#prompt.audition .reply.back.on span{text-decoration:underline;text-underline-offset:.33em}
+#prompt.audition .reply.primary{
+ min-height:4.68cqw;padding:1.04cqw 2.75cqw;color:var(--onAct);text-shadow:none;
+ filter:drop-shadow(0 .48cqw .92cqw #0911282e)
+}
+#prompt.audition .primary::before,#prompt.audition .primary::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ border-radius:var(--keyCorner);clip-path:var(--keyShape);background:var(--keyEdge)
+}
+#prompt.audition .primary::after{inset:1.25px;background:var(--keySurface);box-shadow:inset 0 0 0 1px #ffffff26}
+#prompt.audition .reply.primary:hover{filter:brightness(1.08) drop-shadow(0 .15em .45em var(--halo))}
+#prompt.audition .reply.primary.pressed{scale:.98}
+[data-skin=day] #prompt.audition .primary::after{box-shadow:inset 0 0 0 2px #fff6,inset 0 .2cqw 1cqw #eaffff36}
+[data-skin=gold] #prompt.audition .primary::after{box-shadow:inset 0 0 0 2px #ffebc8,inset 0 0 0 3px #49291836}
+[data-skin=dusk] #prompt.audition .primary::after{box-shadow:inset 0 0 0 2px #fff9,inset 0 .4cqw .75cqw #ffecfb77}
+#prompt.audition .recordDeck{grid-column:1;grid-row:1/3;align-self:center;display:grid;justify-items:center;gap:1.26cqw;width:100%;max-width:none;margin:0;padding:0;border:0;min-width:0}
+#prompt.audition .recordArt{width:100%;height:26.4cqw;position:relative;pointer-events:none;isolation:isolate}
+#prompt.audition .recordArt>*,#prompt.audition .recordArt .recordCover{position:absolute;display:none}
+#prompt.audition .recordArt .sleeve,#prompt.audition .recordArt .recordCover{display:block}
+#prompt.audition .sleeve .recordCover{inset:0;height:100%;width:100%;object-fit:contain;box-shadow:none;border-radius:inherit}
+#prompt.audition .playFace{width:100%;display:grid;gap:.62cqw;font-size:var(--normal);padding-inline:1cqw}
+#prompt.audition .discRow,#prompt.audition .jumpCuts,#prompt.audition .discPlay{display:flex;align-items:center;gap:.65em}
+#prompt.audition .discPlay{color:var(--accent)}
+#prompt.audition .discRow time:first-of-type{margin-left:auto;color:var(--accent)}
+#prompt.audition .jumpCuts{justify-content:space-between;color:var(--sub);font-size:var(--normal)}
+#prompt.audition .wordsNow{grid-row:1;min-height:2.94em;display:grid;align-items:center;text-align:center;color:var(--ink);white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-bottom:.45cqw;font:400 var(--normal)/1.4 var(--ui-type)}
+#prompt.audition .groove{display:flex;align-items:center;height:max(18px,1.2cqw)}
+#prompt.audition .groove input{appearance:none;border:0;width:100%;height:max(26px,100%);margin:0;background:linear-gradient(to right,var(--rail) 0 var(--at,0%),var(--line) var(--at,0%) 100%) center/100% .18cqw no-repeat}
+#prompt.audition .groove input::-webkit-slider-thumb{appearance:none;width:max(11px,.85cqw);height:max(11px,.85cqw);box-shadow:0 0 .45cqw var(--halo);border-radius:100%;background:var(--accent)}
+#prompt.audition .details{grid-column:2;grid-row:1;display:grid;align-self:stretch;grid-template-rows:minmax(0,1fr) auto;gap:1.3cqw;line-height:1.58}
+#prompt.audition .scorePane{display:grid;align-content:safe center;gap:var(--row-gap);min-width:0;overflow:auto;scrollbar-width:thin;touch-action:pan-y;overscroll-behavior:contain}
+#prompt.audition .songHead{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+#prompt.audition .songHead h2{white-space:nowrap}
+#prompt.audition .songHead .tagline{text-align:right;display:block;font:inherit;color:var(--sub);letter-spacing:0}
+#prompt.audition .songLead .say{margin:1.12cqw 0 0;font:inherit;text-wrap:pretty}
+#prompt.audition .trackMeta,#prompt.audition .trackMeta span,#prompt.audition .scoreActions,#prompt.audition .stageBrief,#prompt.audition #scoreMore{display:flex;align-items:center}
+#prompt.audition .trackMeta{gap:1.6cqw;color:var(--sub)}
+#prompt.audition .trackMeta span,#prompt.audition .stageBrief,#prompt.audition #scoreMore{gap:.52em}
+#prompt.audition svg.cue{width:1.16em;height:1.16em;stroke-width:1.65;flex-shrink:0;color:var(--accent)}
+#prompt.audition .pulse{stroke-width:1.94}
+#prompt.audition .scoreActions{justify-content:space-between;gap:.5em}
+#prompt.audition #scoreMore{color:var(--accent);font-weight:400;min-height:38px;padding:.44em 0 .44em .7em;cursor:pointer;margin-left:auto;white-space:nowrap}
+#prompt.audition #scoreMore:hover{color:var(--ink)}
+#prompt.audition #scoreMore:focus-visible{outline-color:var(--accent);outline-offset:.2em}
+#prompt.audition .stageBrief b{font-weight:400}
+#prompt.audition .stageBrief b+b{border-left:1px solid var(--line);margin-left:1.04em;padding-left:1.56em}
+#prompt.audition .demoHint,#prompt.audition .gradeLine{text-wrap:pretty;color:var(--sub);font:inherit;margin:0}
+#prompt.audition .demoHint b{color:var(--accent);font-weight:400}
+#prompt.audition .gradeLine{line-height:calc(1.58em + var(--row-gap));margin-top:calc(var(--row-gap)*-.5)}
+#prompt.audition .gradeLine b{font-weight:600;color:var(--ink)}
+#prompt.audition .stageArt{display:block;fill:none;stroke:none;stroke-width:1;color:var(--accent);pointer-events:none}
+#prompt.audition .scoreSheet{display:grid;grid-template-columns:12.85cqw minmax(0,1fr);gap:1.25cqw;align-items:center;margin:4.04cqw 0 0}
+#prompt.audition .debutTrial{position:relative;display:grid;place-items:center;isolation:isolate;margin:0;border:0;padding:0;gap:0;font:inherit}
+#prompt.audition .debutTrial .trialDial{grid-area:1/1;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 .08cqw .38cqw var(--halo))}
+#prompt.audition .debutTrial b{grid-area:1/1;font:inherit;color:var(--sub);white-space:nowrap;text-align:center;line-height:1.38}
+#prompt.audition .debutTrial b span{display:block;color:var(--ink)}
+#prompt.audition .debutTrial strong{font:600 var(--display)/1.42 var(--ui-type);color:var(--accent);vertical-align:-.06em}
+#prompt.audition .debutTrial>span{color:var(--sub)}
+#prompt.audition .debutBars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw;font:inherit;margin:0}
+#prompt.audition .debutBars>div{display:grid;justify-items:center;align-content:center;gap:.21cqw;line-height:1.42;white-space:nowrap;position:relative}
+#prompt.audition .debutBars .rubricGlyph{width:4.29cqw;height:4.29cqw;margin-bottom:.48cqw;filter:drop-shadow(0 0 .52cqw var(--halo))}
+#prompt.audition .rubricName{color:var(--sub)}
+#prompt.audition .debutBars strong{font:inherit;font-weight:600;color:var(--ink)}
+#prompt.audition .debutBars i{--track:color-mix(in srgb,var(--liner) 27%,transparent);display:block;position:relative;width:84%;height:2px;background:linear-gradient(to right,var(--accent) var(--v),var(--track) var(--v));margin:.56cqw 0 .32cqw}
+#prompt.audition .debutBars i::after{content:"";position:absolute;background:var(--accent);left:var(--v);top:50%;width:.36cqw;height:.36cqw;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 .45cqw var(--halo)}
+/* 详情在同一页内替换图示，保留原文、确认条件和返回区。 */
+#prompt.audition.reading .scoreSheet{grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:.58cqw 1.25cqw;border-block:1px solid var(--line);padding:1.06cqw 0;margin:.53cqw 0}
+#prompt.audition.reading .debutTrial{display:contents}
+#prompt.audition.reading .debutTrial b{grid-column:1;grid-row:1;min-width:8.55cqw;padding-right:2.05cqw;border-right:1px solid var(--line)}
+#prompt.audition.reading .debutTrial>span{grid-column:1/-1;grid-row:2}
+#prompt.audition.reading .debutBars{grid-row:1;grid-column:2;gap:.72cqw}
+#prompt.audition.reading .debutBars>div{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 .38em}
+#prompt.audition.reading .rubricName{grid-column:1/-1}
+#prompt.audition.reading .scoreSheet .rubricGlyph{width:1.34em;height:1.34em;grid-column:1;grid-row:2;margin:0}
+#prompt.audition.reading .debutBars strong{line-height:calc(var(--display)*1.4);grid-column:2;grid-row:2}
+#prompt.audition.reading .debutTrial .trialDial,#prompt.audition.reading .debutBars i{display:none}
+#prompt.audition .replies{position:static;width:100%;max-width:none;grid-column:2;grid-row:2;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:1.45cqw;row-gap:1.1cqw;margin-top:1.2cqw}
+#prompt.audition .commitNote{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:.12em .48em;font-size:var(--normal);line-height:1.55;color:var(--ink);padding-top:1.05cqw;border-top:1px solid var(--line)}
+#prompt.audition .commitNote .lock{width:1em;height:1em;color:var(--sub)}
+#prompt.audition .commitNote:not(:has(span)){justify-content:flex-end;padding-right:max(0px,calc(10.2cqw - 4.25em))}
+#prompt.audition .commitNote span{color:var(--accent);white-space:pre-wrap;margin-left:auto}
+#prompt.audition .reply.primary{font-weight:600;grid-column:2;grid-row:2;justify-self:end;min-width:20.4cqw;justify-content:center;gap:1cqw;letter-spacing:.05em;text-align:center}
+#prompt.audition .reply.primary span{flex:0 1 auto}
+#prompt.audition .reply.back{grid-column:1;grid-row:2;color:var(--ink);align-self:center;padding:.5em 0;flex-direction:row-reverse;gap:.55em}
+
+/* 唱片、封套和唱臂在固定展位内替换。封面始终引用试玩版 SVG。 */
+#prompt.audition .recordArt .rim{display:block;border-radius:50%;box-shadow:0 .65cqw 2.4cqw #01081838,inset 0 0 0 .22cqw #fff6,inset 0 0 .9cqw #fff7}
+#prompt.audition .rim::before,#prompt.audition .rim::after,#prompt.audition .sleeve::after,#prompt.audition .sleeve::before{content:"";position:absolute;pointer-events:none}
+#prompt.audition .rim::before{inset:4%;border-radius:50%;border:1px solid #fffa}
+#prompt.audition .rim::after{inset:19%;border-radius:50%;border:1px solid #40335433}
+#prompt.audition .sleeve{isolation:isolate;aspect-ratio:1}
+#prompt.audition .sleeve::after{inset:0;box-shadow:inset 0 0 0 1px #ffffff8a}
+[data-skin=sea] #prompt.audition .recordArt .rim{width:23.1cqw;aspect-ratio:1;right:.8cqw;top:1.52cqw;background:var(--silver)}
+[data-skin=sea] #prompt.audition .sleeve{width:23.45cqw;left:1.16cqw;top:1.38cqw;border-radius:.38cqw;box-shadow:.24cqw .58cqw 1.45cqw #03102070,0 0 0 .25cqw #a3dcd873,0 0 0 .33cqw #e5fbf7}
+[data-skin=sea] #prompt.audition .sleeve::after{border-radius:inherit;background:linear-gradient(125deg,#fff3,transparent 29%,#fff2 30%,transparent 54%),linear-gradient(90deg,#b8fce84d,transparent 4%,transparent 99%,#fff2)}
+[data-skin=sea] #prompt.audition .sleeve::before{inset:0 auto 0 3%;width:1px;background:#d0fff67d;z-index:1}
+/* 晴光白。白瓷唱机和磨砂银唱臂。 */
+[data-skin=day] #prompt.audition .turntable{display:block;inset:.8cqw 2.2cqw .8cqw;border-radius:2cqw;background:linear-gradient(140deg,#ffffffda,#dae4f1 67%,#c7d6e2);box-shadow:0 .28cqw .08cqw #c0cdda,0 .46cqw 0 #a7b5c2,0 1.1cqw 2.2cqw #3c527756,inset 0 0 0 .14cqw #fff9}
+[data-skin=day] #prompt.audition .turntable::before{content:"";position:absolute;bottom:1.48cqw;right:1.6cqw;width:2.75cqw;aspect-ratio:1;border-radius:50%;background:conic-gradient(#a1adb7,#fff,#abb2c5,#e7ecf5,#a1adb7);box-shadow:0 0 0 .17cqw #f8ffff,0 .16cqw .4cqw #30485e9a}
+[data-skin=day] #prompt.audition .turntable::after{content:"";position:absolute;bottom:2.8cqw;right:2cqw;width:.61cqw;height:1.5px;background:#55617e;transform:rotate(-20deg)}
+[data-skin=day] #prompt.audition .rim{top:2.25cqw;left:3.45cqw;width:21.92cqw;aspect-ratio:1;background:repeating-radial-gradient(transparent 0 .16cqw,#fffe .185cqw .21cqw,#152e6530 .23cqw .29cqw),conic-gradient(from 100deg,#aebfdd,#fff 10%,#b5cae1 21%,#cad0f1 31%,#f3fbfe 47%,#a9becf 57%,#fff 76%,#e3d7ff 90%,#aebfdd);box-shadow:0 0 0 .23cqw #f9fdff,0 0 0 .3cqw #a3b2c8,0 .28cqw .62cqw #252a466e}
+[data-skin=day] #prompt.audition .recordArt .tonearm{display:block;width:6.15cqw;right:3cqw;top:1.9cqw;transform:rotate(6deg);transform-origin:66% 11%;filter:drop-shadow(.21cqw .26cqw .18cqw #1627395e)}
+[data-skin=day] #prompt.audition .sleeve{width:13.24cqw;top:6.59cqw;left:7.79cqw;border-radius:50%;box-shadow:0 0 0 .3cqw #fff,0 0 0 .46cqw #51647c33}
+[data-skin=day] #prompt.audition .sleeve::after{border-radius:inherit}
+/* 蓝调放送。硬质唱片盒与烟色透明录音带。 */
+[data-skin=gold] #prompt.audition .sleeve{width:20.2cqw;left:1.75cqw;top:1.52cqw;border-radius:.22cqw;box-shadow:.6cqw .84cqw 1.84cqw #0509158a,0 0 0 .24cqw #c1b7af73,0 0 0 .33cqw #e4e4ed}
+[data-skin=gold] #prompt.audition .sleeve::after{background:linear-gradient(135deg,#fff3,transparent 28%,transparent 57%,#fff2 58%,transparent);box-shadow:inset 0 0 0 .24cqw #19202e63}
+[data-skin=gold] #prompt.audition .sleeve::before{left:-1.13cqw;top:-.28cqw;bottom:-.28cqw;width:1cqw;border:1px solid #edf1ffab;border-radius:.2cqw 0 0 .2cqw;background:linear-gradient(90deg,#fff5,#18243370,#ddd5),repeating-linear-gradient(#61718584 0 .12cqw,#1c243769 .13cqw .23cqw)}
+[data-skin=gold] #prompt.audition .tape{display:block;right:.92cqw;bottom:1.3cqw;width:19.85cqw;height:12.34cqw;border:.14cqw solid #ffe8bdde;border-radius:.82cqw;background:linear-gradient(105deg,#38506380,#14181fd9 37%,#14171d90 72%,#e5c4964d),#111724cf;box-shadow:inset 0 0 0 .16cqw #35323a,inset 0 0 .82cqw #ffeac24d,0 .77cqw 1.62cqw #060a1670;backdrop-filter:blur(.18cqw)}
+#prompt.audition .tape::before{content:"";position:absolute;inset:.45cqw;--screw:radial-gradient(circle at center,#604c34 0 12%,#e6c498 14% 32%,#191925 35% 50%,transparent 51%);background:var(--screw) left top,var(--screw) right top,var(--screw) left bottom,var(--screw) right bottom;background-size:.84cqw .84cqw;background-repeat:no-repeat}
+#prompt.audition .tape .strip{position:absolute;inset:2.22cqw 1.26cqw 3.26cqw;border:1px solid #dec49b96;border-radius:.72cqw;background:linear-gradient(105deg,#6968742b,#17161aba),linear-gradient(transparent 82%,#ac8762 82% 88%,#f9e4c5 88% 94%,#b09475 94%);display:flex;align-items:center;justify-content:space-evenly;padding-bottom:.66cqw}
+#prompt.audition .strip i{display:block;width:3.3cqw;height:3.3cqw;border-radius:50%;background:radial-gradient(circle,#202231 0 32%,transparent 33% 51%,#fbe4bf 52% 58%,#b0a394 59% 64%,#1c1b1e 65%),repeating-conic-gradient(#ece3d5 0 16deg,transparent 16deg 60deg);box-shadow:0 0 0 .1cqw #af9881,0 0 0 .33cqw #0a101b}
+#prompt.audition .strip em{display:block;width:5cqw;height:2cqw;border-radius:.24cqw;border:1px solid #c1b3a38c;background:repeating-linear-gradient(90deg,transparent 0 .45cqw,#e6c499cc .46cqw .52cqw) top center / 100% 30% no-repeat,radial-gradient(circle at -64% 40%,#17151b 0 58%,#74685e 59% 59.5%,transparent 60%),radial-gradient(circle at 120% 50%,#161923 0 35%,transparent 36%),linear-gradient(#5a554d,#807361)}
+#prompt.audition .tape b{position:absolute;bottom:0;left:15%;right:15%;height:2.45cqw;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);background:radial-gradient(circle at 18% 58%,#0f111a 0 4%,transparent 4.5%),radial-gradient(circle at 83% 58%,#0f111a 0 4%,transparent 4.5%),linear-gradient(#c7b39d,#383238 3%,#211e25 68%,#50464b);border-top:1px solid #fff3}
+[data-skin=gold] #prompt.audition .groove{position:relative}
+[data-skin=gold] #prompt.audition .groove::before{content:"";position:absolute;height:.31cqw;left:0;right:0;bottom:.81cqw;background:repeating-linear-gradient(90deg,var(--liner) 0 1px,transparent 1px 2%);opacity:.46;pointer-events:none}
+/* 晚霞留声。自由悬浮的珠光唱片和两圈细轨。 */
+[data-skin=dusk] #prompt.audition .rim{width:24.1cqw;top:1.15cqw;left:calc(50% - 12.05cqw);aspect-ratio:1;background:repeating-radial-gradient(transparent 0 .19cqw,#fff4 .20cqw .235cqw,#2d245e2e .24cqw .29cqw),conic-gradient(from -24deg,#bc9cc5,#ffe4dd 8%,#cab0da 14%,#9190c4 23%,#fbcdde 35%,#fff4fa 40%,#a6a0d0 45%,#c998b9 55%,#ece5fe 67%,#baafdd 76%,#fad9e6 87%,#bc9cc5);box-shadow:0 0 0 .22cqw #fff9,0 0 2.8cqw #fbb8df57,inset 0 0 1cqw #fff9}
+[data-skin=dusk] #prompt.audition .sleeve{width:15.4cqw;top:5.5cqw;left:calc(50% - 7.7cqw);border-radius:50%;box-shadow:0 0 0 .28cqw #fff9,0 0 .75cqw #4b2b66b8}
+[data-skin=dusk] #prompt.audition .sleeve::after{border-radius:inherit}
+[data-skin=dusk] #prompt.audition .rings{display:block;inset:0}
+#prompt.audition .rings i{position:absolute;inset:31% 3.7%;border:1px solid #f8deefca;border-radius:50%;transform:rotate(-25deg);mask:linear-gradient(174deg,black 5%,transparent 19% 37%,black 77%)}
+#prompt.audition .rings i:nth-child(2){inset:26% 4.6%;transform:rotate(-19deg);opacity:.58}
+#prompt.audition .rings i:nth-child(3){inset:5% 7% auto auto;width:1.85cqw;height:1.85cqw;mask:none;transform:none;background:#fff4ef;clip-path:var(--star)}
+#prompt.audition .rings::before,#prompt.audition .rings::after{content:"";position:absolute;clip-path:var(--star);background:#fff5fa}
+#prompt.audition .rings::before{width:1.35cqw;height:1.35cqw;left:11.7%;top:79%}
+#prompt.audition .rings::after{width:.7cqw;height:.7cqw;left:15%;top:84%}
+#prompt.audition .recordArt .tonearm{height:auto;stroke:none}
+#prompt.audition .details{min-height:0;min-width:0}
+#prompt.audition .playFace{min-width:0;grid-template-columns:minmax(0,1fr)}
+#prompt.audition .discRow{line-height:1.25}
+
+/* 调色盘仅在试听页出现。弹层预览复用界面的颜色，播放控制和分数不重建。 */
+#prompt.audition .chooseSkin{
+ position:absolute;top:2.5cqw;left:5.9cqw;display:grid;place-items:center;
+ width:max(40px,2.55em);height:max(40px,2.55em);border-radius:50%;
+ color:var(--ink);background:rgb(var(--tone)/.44);box-shadow:inset 0 0 0 1px var(--line);
+ backdrop-filter:blur(6px)
+}
+#prompt.audition .chooseSkin:hover{color:var(--accent);box-shadow:inset 0 0 0 1px currentColor}
+#prompt.audition .skinPicker{
+ position:fixed;top:calc(2.5cqw + max(40px,2.55em) + .6em);left:max(6vw,calc(50vw - 78vh));margin:0;max-height:80dvh;
+ width:13.4em;border:1px solid var(--line);border-radius:.85em;padding:1em 1.15em;
+ font:inherit;color:var(--ink);background:rgb(var(--tone)/.96);box-shadow:0 1em 3em #08142744;
+ text-shadow:none;scrollbar-width:thin;touch-action:pan-y
+}
+#prompt.audition .skinPicker::backdrop{background:transparent}
+#prompt.audition .skinPicker h3{font:inherit;color:var(--sub);padding:.1em 0 .65em;border-bottom:1px solid var(--line)}
+#prompt.audition .skinPicker button{min-height:2.4em}
+#prompt.audition .skinPicker button:hover{color:var(--accent)}
+#prompt.audition .skinChoice{display:flex;align-items:center;gap:.75em;width:100%}
+#prompt.audition .skinChoice i{width:.85em;height:.85em;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px var(--line)}
+#prompt.audition [data-choice=sea]{--chip:#8bdbd3}
+#prompt.audition [data-choice=day]{--chip:#e8f3ff}
+#prompt.audition [data-choice=gold]{--chip:#d8bc94}
+#prompt.audition [data-choice=dusk]{--chip:#dcbbde}
+#prompt.audition .skinChoice svg{margin-left:auto;visibility:hidden}
+#prompt.audition .skinChoice[aria-pressed=true]{color:var(--accent);font-weight:600}
+#prompt.audition .skinChoice[aria-pressed=true] svg{visibility:visible}
+#prompt.audition .skinPicker>div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:.55em}
+#prompt.audition .skinPicker .applySkin{border-radius:1.4em;color:var(--onAct);background:var(--accent);padding:0 1.3em}
+@container (max-width:1220px){
+ #prompt.audition .details{gap:.66cqw}
+ #prompt.audition .scoreSheet{gap:.7cqw}
+ #prompt.audition .debutBars{gap:.5cqw}
+ #prompt.audition .stageBrief b+b{margin-left:.34em;padding-left:.86em}
+ #prompt.audition .scoreActions{gap:.1em}
+ #prompt.audition .discRow{gap:.4em}
+ #prompt.audition.reading .heading .wave{display:none}
+ #prompt.audition .gradeLine{line-height:1.52}
+}
+@media (max-height:580px),(max-width:980px){
+ #app #prompt.audition{--normal:max(13px,min(1.58vw,3.6dvh));padding-block:2dvh}
+ #prompt.audition .chooseSkin{top:1.5dvh;left:1.5cqw;width:32px;height:32px}
+ #prompt.audition .recordDeck{gap:0}
+ #prompt.audition .recordArt{scale:.86;transform-origin:50% 85%;margin-top:-3cqw}
+ #prompt.audition .discRow{gap:.22em}
+ #prompt.audition .discRow button,#prompt.audition .jumpCuts button{min-height:27px}
+ #prompt.audition .scoreActions{flex-wrap:wrap}
+ #prompt.audition .scorePane{line-height:1.38}
+ #prompt.audition .scoreSheet{margin-top:2cqw}
+ #prompt.audition .details,#prompt.audition .replies{row-gap:.45cqw}
+ #prompt.audition #scoreMore{min-height:29px;padding:.28em 0}
+ #prompt.audition .stageBrief{gap:.3em}
+ #prompt.audition .stageBrief b+b{margin-left:0;padding-left:.4em}
+ #prompt.audition .replies{margin-top:.45cqw}
+ #prompt.audition .reply.primary{min-height:34px}
+ #prompt.audition .commitNote{padding-top:.45cqw}
+ #prompt.audition .skinPicker{top:5dvh;max-height:90dvh}
+}

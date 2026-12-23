@@ -1,0 +1,49 @@
+/* A single lyric and one track. The scene remains visible through the strip. */
+#sub:has(.cueStrip)>small,#sub:has(.cueStrip)>.jumpTime{position:absolute;left:var(--sl,4.17%);top:5.5%;margin:0;text-align:left}
+#sub:has(.cueStrip)>small{top:calc(5.5% + 2rem);font-weight:750}
+#sub:has(.cueStrip)>.bar{position:absolute;left:var(--sl,4.17%);top:calc(5.5% + 4.1rem);margin:0}
+#sub:has(.cueStrip:not([hidden]))>span,#broadcast:has(.cueStrip:not([hidden])) .stageLyric{visibility:hidden}
+#app :is(#sub:has(.cueStrip),#broadcast:has(.cueStrip)):not([hidden])>button{right:var(--sr,3.6%);top:var(--foot,4.9%);bottom:auto;min-height:2.6rem;padding:.16rem .18rem}
+/* On stage the sound, full screen and help buttons share the top row. */
+#app #broadcast:has(.cueStrip):not([hidden])>button.skip{top:4.4%;right:calc(var(--sr,3.6%) + max(9.3rem,120px))}
+.touch #app #broadcast:has(.cueStrip):not([hidden])>button.skip{top:calc(4.6% - 6px)}
+.cueStrip{--rail:3.46rem;--star:1.58rem;position:absolute;bottom:0;left:0;right:0;display:grid;justify-content:center;gap:.32rem;padding:3.9rem 0 max(4vh,var(--foot,0px));background:linear-gradient(0deg,#031429ea,#021525ae 58%,transparent);font:600 1.09rem/1.38 var(--ui-type);color:var(--white);text-align:left;white-space:normal;isolation:isolate}
+.cueStrip>*{width:clamp(30rem,53vw,54rem);max-width:calc(100vw - var(--sl,4vw) - var(--sr,4vw))}
+.cueTitle,.cueLine,.cueRead{display:flex;align-items:center;gap:1rem}
+.cueTitle{line-height:1.36;font-size:1.47rem;letter-spacing:.03em;font-weight:750}
+.cueTitle strong{font-size:1rem;color:var(--sun);padding-right:.88rem;box-shadow:inset -.12rem 0 0 var(--sun);flex-shrink:0}
+.cueWords{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cueLine{height:var(--rail);pointer-events:auto;touch-action:none;cursor:pointer;user-select:none}
+.cueRail{height:100%;position:relative;overflow:hidden;flex:1;background:linear-gradient(90deg,#102740f5,#0b2944dc 58%,#0a274488);border-block:1px solid #bee7ff50;box-shadow:0 .32rem 1rem #0002;clip-path:polygon(.54rem 0,100% 0,calc(100% - .54rem) 100%,0 100%)}
+.cueTrack{position:absolute;top:50%;left:13%;right:1%;height:2px;background:linear-gradient(90deg,#9ac7deab,#9ac7de33)}
+.cueTrack:before{content:"";position:absolute;inset:-.14rem 0;background:repeating-linear-gradient(90deg,#badced8c 0 1px,transparent 1px 6.25%)}
+.cueGate,.cueStar,.cueStar:before,.cueStar:after,.cueGate:before{position:absolute;top:50%;left:0;translate:-50% -50%;display:block}
+.cueGate{height:var(--rail);width:.22rem;background:var(--sun);box-shadow:0 0 .8rem #ffe28eaf}
+.cueGate:before{content:"";left:50%;width:calc(var(--star) + .54rem);aspect-ratio:1;border:.145rem solid var(--sun);border-radius:50%;background:#13283d;box-shadow:0 0 1.12rem #ffd56770}
+.cueStar{translate:0 -50%;height:.74rem;background:var(--mint);box-shadow:0 0 1rem #77fbea77;border-radius:2rem;filter:drop-shadow(0 0 .2rem #62ffeca3)}
+.cueStar:before{content:"";width:var(--star);aspect-ratio:1;background:var(--mint);clip-path:polygon(50% 0,64% 34%,100% 50%,64% 66%,50% 100%,36% 66%,0 50%,36% 34%)}
+.cueStar.long:before{background:#fff4c2}
+.cueStar.long:after{content:"";left:100%;width:.6rem;height:1.12rem;background:var(--mint);border-radius:1rem}
+#app .cueStrip button.cuePad{position:relative;inset:auto;min-width:7rem;height:100%;padding:.1rem .85rem;touch-action:none;clip-path:polygon(.57rem 0,100% 0,calc(100% - .57rem) 100%,0 100%);background:var(--sun);color:#0b2338;text-shadow:none;opacity:1;font-size:1.28rem;font-weight:800;letter-spacing:.08em}
+.cueRead{justify-content:space-between;padding-inline:.38rem .5rem;min-height:1.75rem}
+.cueDots{display:flex;gap:.57rem}
+.cueDots i{width:.66rem;aspect-ratio:1;rotate:45deg;border:1px solid #ffffffba;background:#0c334e80}
+.cueDots i.good{border-color:var(--mint);background:var(--mint);box-shadow:0 0 .46rem #7dffdd8c}
+.cueDots i.miss{background:#768291;border-color:#9caec4}
+.cueStrip:is(.onBeat,.holding) .cueGate:before{background:#ffd66755;box-shadow:0 0 1.34rem #ffda67}
+#app .cueStrip:is(.holding,.resolved) button.cuePad,.cueStrip.holding .cueGate{background:var(--mint)}
+.cueStrip:is([data-result=hit],.holding) .cueHint{color:var(--mint)}
+.cueStrip[data-result=miss] .cueHint{color:var(--cream)}
+.touch .cueStrip{--rail:max(46px,3.8rem);--star:max(19px,1.64rem);padding-top:2.6rem;gap:.24rem;font-size:max(13px,1.1rem)}
+.touch .cueStrip>*{width:min(76vw,55rem)}
+.touch .cueTitle{font-size:max(16px,1.38rem)}
+.touch .cueTitle strong{font-size:max(13px,1.08rem)}
+.touch #app .cueStrip button.cuePad{min-width:max(72px,6.8rem);font-size:max(15px,1.3rem)}
+.touch #app :is(#sub:has(.cueStrip),#broadcast:has(.cueStrip))>button{min-height:38px}
+@media (max-height:430px){.cueStrip{padding-top:2rem}.cueStrip>*{width:76vw}.cueRead{min-height:1.5rem}}
+@media(prefers-reduced-motion:no-preference){
+ .cueStrip{animation:cueReveal .19s ease-out both}
+ .cueDots .good{animation:cueLand .22s ease-out}
+ @keyframes cueReveal{from{opacity:0;translate:0 .5rem}}
+ @keyframes cueLand{from{scale:1.6}}
+}

@@ -1,0 +1,100 @@
+/* 《听得见吗》 用固定机位的照片切镜，标题、等级、字幕、操作均由游戏排版。 */
+.epShow{position:absolute;inset:0;overflow:hidden;pointer-events:auto;background:#091321;isolation:isolate;--epX:max(4.4%,env(safe-area-inset-left));--epY:max(5.1%,env(safe-area-inset-bottom));color:#fffefa}
+.epScene,.epMat,.epShade{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.epScene{z-index:-3}.epMat{container-type:size;background:#091321}
+.epCell{position:absolute;display:block;width:max(200.85cqw,357.07cqh);height:max(200.85cqh,112.98cqw);max-width:none}
+.epCell.c0{left:50%;top:50%;transform:translate(-25%,-25%)}.epCell.c1{right:50%;top:50%;transform:translate(25%,-25%)}
+.epCell.c2{left:50%;bottom:50%;transform:translate(-25%,25%)}.epCell.c3{right:50%;bottom:50%;transform:translate(25%,25%)}
+.epShade{z-index:-1;background:linear-gradient(180deg,#030f21b6,transparent 23%),linear-gradient(0deg,#031426fa 0%,#01172ae6 10%,#021121a8 22%,transparent 50%)}
+.epTop,.epMark,.epTools,.epBtn,.epDeck,.epOrder,.epBoard,.epMine,.epShelfHead,.epGrade{display:flex;align-items:center}
+.epTop{position:absolute;top:max(4.15%,env(safe-area-inset-top));left:var(--epX);right:max(4.4%,env(safe-area-inset-right));justify-content:space-between;font-size:1.01rem;font-weight:750;line-height:1.2}
+.epMark img{width:2.24rem;filter:brightness(0) invert(1) drop-shadow(0 .09rem .23rem #00142687);margin-right:.5rem}
+.epMark b{letter-spacing:.035em;font-size:1.22rem;white-space:nowrap}
+.epMark b span{font:italic 900 1.52rem Arial;color:var(--sun);margin-left:.08em}
+.epMark em{color:var(--cream);border-left:1px solid #ffffff7d;padding-left:1rem;margin-left:1rem}
+.epMark strong{margin-left:.84rem;letter-spacing:.07em}
+.epTools{gap:.5rem}.epTools>button:not(.epBtn){display:grid;place-items:center;height:2.45rem;width:2.45rem;filter:drop-shadow(0 .12rem .14rem #011126aa)}
+.epBtn{justify-content:center;gap:.6rem;min-height:2.9rem;padding:.53rem 1.18rem;line-height:1.4;font-size:1.1rem;font-weight:700;letter-spacing:.018em;color:white;background:#071e32a1;border:1px solid #ffffff68;border-radius:.43rem;transition:background-color .16s,color .16s,border-color .16s}
+.epBtn:hover,.epBtn:focus-visible{border-color:var(--epInk);background:#071c30ec;color:var(--epInk)}
+.epExit{min-height:2.46rem;font-size:.96rem;margin-left:.36rem;background:#06172466;padding:.37rem .9rem;border-color:#ffffff4a}
+.epBtn.epPrimary{min-height:3.32rem;background:var(--epInk);color:#142335;text-shadow:none;border-color:transparent;box-shadow:0 .23rem 1.2rem #0002;font-size:1.16rem;font-weight:800}
+.epPrimary svg{order:2;stroke-width:2.35}.epPrimary:hover,.epPrimary:focus-visible{color:#071521;background:#fffdeb}
+.epHero,.epDialogue,.epMusic,.epShelf{position:absolute;left:var(--epX);right:max(4.4%,env(safe-area-inset-right));bottom:var(--epY)}
+.epEdit{pointer-events:none}.epEdit .epHero h1{font-size:3.6rem}.epEdit .epShade,.epIntro .epShade{background:linear-gradient(180deg,#06112291,transparent 26%),linear-gradient(45deg,#041521 0%,#08182af2 13%,#031626a1 32%,#07162419 63%),linear-gradient(0deg,#051625aa,transparent 20%)}
+.epHero{bottom:9.2%}.epHero strong,.epStrap,.epNow>span,.epShelfHead span{font-size:1.15rem;letter-spacing:.08em;line-height:1.45;color:var(--epInk);font-weight:780}
+.epHero h1{font-family:var(--story-type);font-size:5.5rem;letter-spacing:.035em;font-weight:400;line-height:1.25;margin:.55rem 0}
+.epHero h1 span{color:var(--epInk)}.epHero p{font-size:1.27rem;max-width:28em;line-height:1.65;text-wrap:pretty}
+.epOrder{font-size:1.03rem;line-height:1.4;gap:.3rem;margin:1.1rem 0 2.15rem;white-space:nowrap}
+.epOrder i{font:italic 800 1.17rem Arial;color:var(--mint)}.epOrder i:not(:first-child){margin-left:.87rem}
+.epHero .epBtn{padding:.7em 1.6em;gap:1.35rem}
+.epDialogue{bottom:6.8%;display:grid;grid-template-columns:minmax(0,1fr) 19.5rem;align-items:end;gap:5%;text-shadow:var(--shadow)}
+.epCopy{max-width:53rem;animation:epEnter .25s ease-out both}
+.epBorrow{display:flex;align-items:center;width:fit-content;gap:.84em;margin-bottom:1.18rem;padding:.52em .92em;background:#081b2bd9;color:#f4f5ec;border-radius:.24rem;font-size:1.06rem;line-height:1.5}
+.epBorrow b{color:var(--mint);white-space:nowrap;border-right:1px dashed #c3d8d388;padding-right:.84em}
+.epStrap{display:flex;align-items:center;gap:.62em;font-size:1.24rem;font-weight:800}
+.epStrap::before{content:"";display:inline-block;width:.27rem;height:1.02em;transform:skew(-12deg);border-radius:.06em;background:currentColor;box-shadow:.2em 0 #ffffff91;margin-right:.08em}
+.epCopy h1,.epShelfHead h1,.epNow h1{font-size:2.9rem;font-weight:860;line-height:1.24;letter-spacing:.045em;margin:.36rem 0}
+.epCopy h1{font-size:2.53rem}.epCopy p{font:400 1.72rem/1.54 var(--story-type);margin-top:.39rem;white-space:pre-line;text-wrap:pretty}
+.epCopy small{display:block;font-size:1.04rem;line-height:1.6;color:#fff4d7;margin-top:.68rem;white-space:pre-line;font-weight:550}
+.epAnswers{display:flex;flex-direction:column;gap:.55rem;align-items:stretch}
+.epAnswers:has(.epBtn:nth-child(4)){padding-top:1rem}
+.epBack{min-height:2.12rem;padding:.18rem .62rem;align-self:end;font-size:.97rem;color:#fffdfaeb;gap:.14rem;background:transparent;border-color:transparent}
+.epBack svg{transform:rotate(180deg);height:1em}
+.epBoard{font-size:1.03rem;flex-wrap:wrap;line-height:1.46;gap:.26em 1em;margin-bottom:1.1rem}
+.epBoard span{white-space:nowrap;display:flex;align-items:center;gap:.27rem}
+.epBoard b{font:italic 900 1.52em Arial;color:var(--epInk)}
+.epBoard>small{display:inline;color:#fff;margin:0;border-right:1px solid #fff8;padding-right:1em;font-weight:750}
+.epReview .epShade,.epTalk:has(.epCopy h1) .epShade{background:linear-gradient(180deg,#030f21a6,transparent 25%),linear-gradient(0deg,#031425fb 0%,#041221e6 14%,#02152783 36%,transparent 57%)}
+.epGrade{margin-bottom:1rem;gap:1.05rem}
+.epGrade b,.epTag{font:italic 900 7.6rem/.85 Arial;color:var(--epInk);text-shadow:0 .05em .38em #05152acf}
+.epGrade span{font-size:1.55rem;letter-spacing:.07em;font-weight:850}
+.epGrade small{letter-spacing:0;margin:.2em 0 0;font-size:1.09rem}
+.epReveal .epShade{background:linear-gradient(180deg,#020f20b0,transparent 20%),linear-gradient(35deg,#05172aee,#08162670 33%,transparent 58%),linear-gradient(0deg,#07192be0,transparent 45%)}
+.epSong .epShade{background:linear-gradient(180deg,#040e1dae,transparent 23%),linear-gradient(0deg,#031424f2,#031424b8 14%,transparent 41%)}
+.epMusic{bottom:4.55%}.epNow{position:absolute;bottom:calc(100% + 1.1rem);border-left:.23rem solid var(--epInk);padding-left:1.05rem;min-width:13.3rem}
+.epNow>span{font-size:1.06rem}.epNow h1{font-size:2.35rem;margin:.23rem 0}.epNow small{font-size:1.04rem;line-height:1.5}
+.epWords{position:absolute;left:18rem;right:18rem;bottom:calc(100% + 1.35rem);text-align:center;font:400 1.9rem/1.5 var(--story-type);text-shadow:0 .09rem .27rem #00111b,0 0 1.4rem #0a1427;font-weight:bold;text-wrap:balance}
+.epDeck{width:100%;gap:.91rem;line-height:1.3}.epDeck time{font-size:.94rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.epDeck .epPlay,.epDeck .epRestart{display:grid;place-items:center;width:2.25rem;height:2.5rem;font-size:1.2rem}
+.epDeck .epPlay{color:var(--epInk);margin-left:-.42rem}.epDeck .epRestart{font-size:.99rem;margin-left:-.36rem}
+.epDeck .epBtn{font-size:1.02rem;min-height:2.71rem;padding:.4rem 1.05rem}.epDeck .epSwitch{margin-left:.25rem}
+.epSeek{pointer-events:auto;cursor:pointer;flex:1;min-width:0;appearance:none;margin:0;height:1.85rem;background:transparent;outline-offset:.1rem;accent-color:var(--epInk);touch-action:none}
+.epSeek::-webkit-slider-runnable-track{height:.27rem;background:linear-gradient(to right,var(--epInk) var(--played),#ffffff57 var(--played));border-radius:.2rem}
+.epSeek::-webkit-slider-thumb{appearance:none;width:.9rem;height:.9rem;margin-top:-.32rem;background:var(--epInk);border-radius:50%;box-shadow:0 0 .33rem #05162599}
+.epSeek:focus-visible{outline:1px solid var(--epInk)}.epSeek:hover::-webkit-slider-thumb{background:white}
+.epLibrary .epShade{background:linear-gradient(0deg,#03162a,#09192ee8 33%,#06182ca6)}
+.epShelf{bottom:7.6%}.epShelfHead{gap:1.45rem;align-items:baseline}
+.epShelfHead span{font-size:1.03rem;letter-spacing:.025em;color:var(--cream);font-weight:550}
+.epGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin:1.73rem 0 2.2rem}
+.epGrid article{min-width:0}.epThumb{display:block;text-align:left;width:100%}
+.epThumb>div{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border-radius:.47rem;box-shadow:0 .2rem 1.8rem #040b1966}
+.epThumb>div:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff45;border-radius:inherit}
+.epThumb:where(:hover,:focus-visible)>div:after{box-shadow:inset 0 0 0 .16rem var(--epInk)}
+.epThumb>div i,.epThumb>div svg{position:absolute;line-height:1}.epThumb>div i{left:6.4%;top:9%;font:italic 900 1.3rem Arial}
+.epThumb>div svg{bottom:8%;right:5%;width:2.35rem;height:2.35rem;padding:.5rem;border-radius:50%;background:#061628ae}
+.epThumb strong{display:block;margin-top:.62rem;line-height:1.52;font-size:1.47rem;color:var(--epInk)}
+.epThumb span{display:block;font-size:1.03rem;margin:.11rem 0 .76rem}.epRecord{min-height:2.37rem;font-size:.96rem;padding:.37rem .78rem}
+.epMine{gap:1.04rem;padding-top:.8rem;border-top:1px solid #ffffff47}
+.epTag{font-size:4.5rem;line-height:1.48}.epMine small{font-size:.96rem;color:var(--cream)}.epMine h2{font-size:1.72rem;line-height:1.38;margin-top:.2rem}
+.epMine div{flex:1}.epMine .epBtn{font-size:1.06rem}
+@keyframes epEnter{from{opacity:.12;translate:0 .34rem}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.epCopy{animation:none}}
+@media(max-aspect-ratio:3/2){
+  .epDialogue{grid-template-columns:minmax(0,1fr) 18.25rem;gap:3.5%}
+  .epCopy p{font-size:1.63rem}.epWords{left:16rem;right:10rem}
+}
+@media(max-height:510px){
+  .epShow{--epY:4.2%}.epTop{top:3%}.epDialogue{bottom:5%;gap:3%;grid-template-columns:minmax(0,1fr) 18.4rem}
+  .epCopy p{font-size:1.56rem}.epGrade b{font-size:5.9rem}.epCopy h1{font-size:2.15rem}
+  .epGrid{margin:1.05rem 0 1.3rem}.epShelf{bottom:6%}.epShelfHead h1{font-size:2.13rem}
+  .epMine{padding-top:.74rem}.epMine h2{font-size:1.36rem}.epTag{font-size:3.85rem}
+  .epHero h1{font-size:4.3rem}.epOrder{margin:.7rem 0 1.2rem}.epBtn.epPrimary{min-height:2.9rem}
+}
+/* 小横屏给上方的退出回看按钮留出独立的一行。 */
+@media(max-height:360px),(max-height:510px) and (min-aspect-ratio:23/10){
+  .epLibrary .epShelf{bottom:max(4%,env(safe-area-inset-bottom))}
+  .epShelfHead h1{font-size:1.9rem;margin:0}
+  .epGrid{margin:.65rem 0 .8rem}
+  .epThumb>div{width:100%;max-height:22dvh}
+  .epMine{padding-top:.5rem}.epTag{line-height:1.16}
+}

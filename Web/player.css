@@ -1,0 +1,66 @@
+.recordList .replies .reply:has(.recordCover){gap:.9rem;justify-content:flex-start;min-height:5.7rem;padding:.65rem 1.2rem .68rem 1rem}
+.recordList .reply .recordCover,.recordDeck .recordCover{width:4.1rem;height:4.1rem;border-radius:.29rem;stroke:none;box-shadow:0 2px .5rem #07182555}
+.recordList .reply:has(.recordCover) span{font-size:1.27rem;line-height:1.25}
+.listenFlag{margin-left:auto;display:grid;grid-template-columns:1.35rem auto;align-items:center;white-space:nowrap;font-size:.92rem;font-weight:650;font-style:normal;line-height:1.42}
+.listenFlag time{grid-column:2;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
+.listenFlag svg{height:1.3rem;width:1.3rem}
+.recordList .reply:not(.on):not(:hover) .listenFlag{color:var(--mint)}
+.recordDeck{display:flex;align-items:center;gap:1.18rem;pointer-events:auto;max-width:35rem;margin:1rem 0 .7rem;--deck-mint:#92f9dd}
+.recordDeck.expanded{border-block:1px solid #b3ebed4a;padding:.8rem 0}
+.recordDeck .recordCover{width:8rem;height:8rem;border-radius:.4rem}
+.recordDeck:not(.expanded) :is(.groove,.jumpCuts,.wordsNow){display:none}
+.playFace{min-width:0;flex:1}
+.discRow{display:flex;align-items:center;gap:.5rem;font-size:.92rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.discRow time,.discRow .slash{color:var(--cream)}
+.discRow .readHead{margin-left:auto;color:var(--deck-mint)}
+.discRow button{display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap}
+.recordDeck .discPlay{gap:.42rem;font-size:1rem;min-height:2.24rem;min-width:5.7rem;padding:.24rem .88rem .28rem .64rem;border-radius:3rem;background:var(--sun);color:#142d36;text-shadow:none}
+.discPlay svg{width:1.32rem;height:1.32rem}
+.recordDeck .discPlay:hover{background:var(--cream)}
+.switchSong{width:2.34rem;height:2.34rem;color:var(--white)}
+.switchSong.prev svg{rotate:180deg}
+.recordDeck :is(.switchSong,.jumpCuts button):hover{color:var(--sun)}
+.recordDeck button:focus-visible,.playHead:focus-visible,#setlist :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.groove{display:flex;align-items:center}
+.playHead{appearance:none;background:linear-gradient(90deg,var(--deck-mint) var(--at,0%),#e3f3fa50 var(--at,0%)) center / 100% .24rem no-repeat;border:0;cursor:pointer;touch-action:none;pointer-events:auto;width:100%;height:1.75rem;margin:.1rem .3rem;font:inherit}
+.playHead::-webkit-slider-thumb{appearance:none;width:.73rem;height:.73rem;border-radius:50%;background:var(--deck-mint);box-shadow:0 0 0 .2rem #9bf8dd26}
+.playHead::-moz-range-thumb{width:.73rem;height:.73rem;border:0;border-radius:50%;background:var(--deck-mint)}
+.wordsNow{font:400 1.33rem/1.48 var(--story-type);color:var(--white);white-space:nowrap}
+.jumpCuts{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem}
+.jumpCuts button{color:var(--deck-mint);font-size:.89rem;font-weight:600;letter-spacing:.04em;line-height:1.48;padding:.19rem .32rem}
+#prompt.planSong .body{pointer-events:auto;max-height:84%;overflow-y:auto;scrollbar-width:thin}
+#prompt.planSong .recordDeck:not(.expanded){max-width:15rem}
+.gradeLine{font-size:1rem;line-height:1.5;margin:.74rem 0 .1rem;font-variant-numeric:tabular-nums}
+.gradeLine b,.estimate b{color:var(--mint)}
+.estimate{display:flex;align-items:center;gap:1.65rem;font-size:1.05rem;line-height:1.55;padding:.95rem 0;margin:1.1rem 0;border-block:1px solid #fff5}
+.estimate strong{font:italic 800 3.8rem/1.1 var(--ui-type);color:var(--sun)}
+.scoreGuide .demoHint{margin-top:1.12rem;font-size:1.13rem;line-height:1.78}
+#setlist .showParts{min-width:13.7rem}
+#setlist .score small{display:flex;justify-content:space-between;align-items:center;color:var(--cream);font-weight:600;font-size:.88rem;padding:.16rem 0}
+#setlist .score em{font-style:normal;color:var(--sun);font-variant-numeric:tabular-nums}
+#setlist .showParts u{width:auto;flex:1}
+.scoreHelp{position:absolute;top:1.95rem;left:4.83rem;color:var(--cream);display:grid;place-items:center;width:1.85rem;height:1.85rem;z-index:1}
+.scoreHelp svg{width:1.25rem;height:1.25rem}
+.scoreHelp:hover{color:var(--sun);scale:1.08}
+#notices div:has(.dormNote){background:linear-gradient(90deg,transparent,#041d2cf7 6% 94%,transparent);max-width:80%;padding:.64rem 3rem}
+.dormNote{display:block;text-wrap:balance}
+@media (min-height:540px){
+  #notices:has(.dormNote){justify-content:flex-start;padding:12vh 0 0}
+}
+.recordList .reply:has(.recordCover) small{white-space:normal;text-wrap:balance}
+.touch .discPlay,.touch .switchSong,.touch .jumpCuts button{min-height:32px}
+.touch .jumpCuts button{min-width:40px}
+.touch .playHead{height:27px}
+.touch #setlist .showParts{min-width:12.5rem}
+.touch #setlist .scoreHelp{left:3.75rem;top:1.73rem}
+@media (max-height:540px),(max-aspect-ratio:3/2){
+  .recordDeck{gap:.85rem;margin:.6rem 0 .31rem}
+  .recordDeck.expanded{padding:.38rem 0}
+  .recordDeck .recordCover{width:6.9rem;height:6.9rem}
+  .recordList .replies .reply:has(.recordCover){min-height:4.9rem;padding:.44rem 1rem .5rem .8rem;gap:.64rem}
+  .recordList .reply .recordCover{width:3.8rem;height:3.8rem}
+  .wordsNow{font-size:1.18rem}
+  .gradeLine{font-size:.96rem;margin-top:.26rem}
+  .jumpCuts{margin-top:0}
+  .scoreGuide .demoHint{margin-top:.65rem;font-size:1.02rem;line-height:1.56}
+}

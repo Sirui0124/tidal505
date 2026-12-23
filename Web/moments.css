@@ -1,0 +1,171 @@
+/* 23:48. Keep the face and phone to the right of the post, even on short screens. */
+#prologue[data-shot="4"]{
+  cursor:default;
+  --link:#bbd3f5;--glass:#192330f5;--thread:#324153d9;--rule:#bdceda30;
+}
+#prologue[data-shot="4"] .reel img{object-position:38% 31%}
+#prologue[data-shot="4"] .reel:after{
+  background:linear-gradient(0deg,#051120e8 0,#07121c6b 17%,transparent 40%),
+    linear-gradient(90deg,#07142482,transparent 63%),linear-gradient(#07122291,transparent 15%)
+}
+#prologue[data-shot="4"] .memory{
+  line-height:1.4;inset:0;
+}
+.momentStack{
+  position:absolute;left:var(--edge);width:min(24.8em,51vw);
+  top:max(14%,calc(var(--st,0px) + 46px));bottom:max(3%,var(--foot,0px));
+  container:post / size;
+  display:flex;flex-direction:column;justify-content:center;
+  text-shadow:none;animation:showLine .37s both;
+}
+.momentPost{
+  position:relative;color:#fbf6eb;background:linear-gradient(130deg,#2c3842ac,transparent 36%),var(--glass);
+  box-shadow:0 .7em 1.9em #02081754,inset 0 1px #e1f4ff36,inset 0 0 0 1px #aac4db19;
+  border-radius:.64em;flex:none;
+}
+.momentTop{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;line-height:1;height:1.8em;
+  padding:0 .82em;border-bottom:1px solid var(--rule);color:#f6f3ec;
+}
+.momentTop svg{height:.66em;width:2.64em;justify-self:end;color:#ecede9}
+.momentBody{display:grid;grid-template-columns:2.24em minmax(0,1fr);column-gap:.61em;padding:.5em .82em .58em}
+.portraitLin{width:100%;aspect-ratio:1;border-radius:.23em;background:#28303e url('Open/chapter.png') 78% 8% / 323% auto no-repeat}
+.momentText{min-width:0;display:grid;grid-template-columns:auto 1fr}
+.momentText>strong{grid-column:1/-1;color:var(--link);line-height:1.2}
+#prologue .momentPost .narration{grid-column:1/-1;margin:.03em 0 .27em;line-height:1.3}
+.snapshots{display:flex;gap:.22em}
+.snapshots button{width:3.14em;aspect-ratio:1;border-radius:.1em;overflow:hidden;position:relative}
+.snap{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #fff1}
+.snap{background-image:url("Open/chapter.png");background-size:300% 100%}
+.snap0{background-position:0% 0}
+.snap1{background-position:50% 0}
+.snap2{background-position:100% 0}
+.snapshots button:is(:hover,:focus-visible){filter:brightness(1.16)}
+.postMeta{display:flex;align-items:center;justify-content:space-between;height:1.58em;position:relative;align-self:end;margin-left:.62em}
+.postMeta>span{color:#c1c9d3}
+.postMore{width:2.05em;height:100%;display:grid;align-content:center;justify-items:end}
+.postMore i{display:flex;justify-content:center;align-items:center;gap:.28em;width:1.55em;height:.94em;background:var(--thread);border-radius:.18em}
+.postMore i:before,.postMore i:after{content:'';border-radius:50%;background:var(--link);width:.24em;height:.24em}
+.postMore:is(:hover,:focus-visible,[aria-expanded=true]) i{background:#4d6178}
+.momentTools{display:flex;position:absolute;right:2.23em;z-index:2;background:#485263;border-radius:.21em;box-shadow:0 .12em .6em #030a1566}
+.momentTools button{display:flex;align-items:center;gap:.38em;justify-content:center;min-width:5em;height:max(2.38em,40px);position:relative}
+.momentTools button+button:before{content:'';position:absolute;left:0;height:55%;width:1px;background:#0b142955}
+.momentTools svg{width:1.08em;height:1.08em}
+.momentTools [aria-pressed=true] svg,.likes.liked svg{fill:var(--pink);stroke:var(--pink)}
+.comments{grid-column:1/-1;margin-top:.46em;position:relative;background:var(--thread);border-radius:.19em;--indent:.48em;line-height:1.32}
+.comments:before{content:"";position:absolute;bottom:99.5%;left:.5em;border:.31em solid transparent;border-top:0;border-bottom-color:var(--thread)}
+.likes{display:flex;align-items:flex-start;padding:.13em var(--indent) .17em;border-bottom:1px solid var(--rule);color:var(--link);animation:lift .22s .08s both}
+.likes svg{width:.89em;height:.89em;flex:none;stroke-width:1.8;margin:.21em .29em 0 0;animation:likePulse .55s .17s both}
+.likes b{display:inline-block}
+.comments b{color:var(--link)}
+.messages{padding:.14em var(--indent) .11em;color:#e1e8f0}
+.messages p{margin:0;animation:showLine .22s .12s both}
+.messages p:nth-child(2){animation-delay:.18s}
+.messages p:nth-child(3){animation-delay:.24s}
+.messages p:nth-child(4){animation-delay:.3s}
+.comments>p{padding:.14em var(--indent) .2em}
+.comments .voice{border-top:1px solid var(--rule);animation:showLine .24s .39s both}
+.comments .voice b,.sentComment b:last-of-type{color:#ffdfaa}
+.oldFriend{position:absolute;right:var(--far);bottom:15%;max-width:38%;width:17.8em;animation:showLine .38s .24s both}
+.oldFriend p span{white-space:nowrap}
+.oldFriend p{margin:.19em 0 0;color:#fff6e8;text-wrap:balance}
+#prologue[data-shot="4"] .reelNav{bottom:max(4.25%,var(--foot,0px))}
+.momentStack .exchange{display:grid;grid-template-columns:1fr 1.08fr;gap:.43em;margin-top:.46em;animation:offerReplies .23s .51s backwards}
+.momentStack .exchange>div{position:relative;display:grid;justify-items:stretch;gap:.14em}
+#prologue[data-shot="4"] .exchange button{
+  display:grid;align-items:center;position:relative;isolation:isolate;white-space:nowrap;
+  color:#10273e;min-height:max(2.08em,44px);padding-left:.18em;
+}
+.momentStack .exchange button:before{
+  content:"";position:absolute;inset:0;z-index:-1;background:#ffdc78;
+  clip-path:polygon(0 51%,3.5% 35%,4.4% 3%,100% 0,98% 96%,3% 100%,3.5% 67%);
+}
+.momentStack #pastRival:before{background:#fff0d6}
+.momentStack .exchange button:is(:hover,:focus-visible){filter:brightness(1.1);transform:translateY(-.055em)}
+.momentStack .exchange svg{display:none}
+.momentStack .exchange small{line-height:1.25;text-align:center;color:var(--mint);text-shadow:var(--shadow)}
+.momentStack .exchange.highlight button{animation:pulseReply .48s both}
+.momentStack.sent .exchange{visibility:hidden;animation:none;margin-bottom:-1.74em}
+#prologue .momentStack .sentComment{padding-top:0;padding-bottom:.34em;animation:showLine .2s both}
+.sentComment i{margin:0 .12em;color:#e2e9ed}
+.momentStack.sent .momentPost button{opacity:1;pointer-events:none}
+.momentZoom{position:fixed;inset:0;margin:auto;background:none;border:0;padding:.5em .1em;color:var(--white);pointer-events:auto}
+.momentZoom[open]{display:flex;align-items:center;overflow:visible}
+.momentZoom::backdrop{background:#040910ce}
+.momentZoom .closePhoto{touch-action:none;position:relative;width:min(68vw,74vh);aspect-ratio:1}
+.momentZoom button>*{pointer-events:none}
+.momentZoom[open] .closePhoto .snap{animation:lift .14s ease-out backwards}
+.momentZoom .closePhoto i{position:absolute;right:.42em;top:.42em;font:400 1.2em/1.45 Arial;width:1.45em;border-radius:50%;background:#0f1222c4}
+.momentZoom [data-shift]{width:max(2.5em,44px);height:max(3em,44px)}
+@keyframes offerReplies{from{opacity:0;visibility:hidden;transform:translateY(.24em)}to{opacity:1;visibility:visible;transform:none}}
+@keyframes likePulse{0%,100%{transform:scale(1)}40%{transform:scale(1.18);color:#ff9f92;fill:#ff9f92}}
+@keyframes pulseReply{40%{transform:translateY(-.12em);filter:brightness(1.16)}}
+@media(max-height:540px){
+  .momentStack{width:min(24.8em,51vw);top:max(12%,calc(42px + var(--st,0px)));bottom:max(3%,var(--foot,0px))}
+  .postMeta{height:1.62em;align-self:center}
+  .postMore{width:44px;position:relative}
+  .postMore:after{content:'';position:absolute;right:0;top:50%;height:40px;width:44px;transform:translateY(-50%)}
+  .momentTools{right:44px}
+  .momentStack .exchange{margin-top:.38em}
+  .momentStack .exchange>div{gap:.1em}
+  .oldFriend{bottom:max(17%,calc(var(--foot,0px) + 43px));left:max(calc(var(--edge) + 24.35em),calc(100% - var(--far) - 16.6em));width:auto;max-width:none}
+  #prologue[data-shot="4"] .reelNav{bottom:var(--foot,2%)}
+  .oldFriend p{text-wrap:balance}
+}
+@media(max-height:355px){
+  .momentStack{top:40px}
+  .momentTop{height:1.77em}
+  .momentBody{padding-block:.38em}
+  .snapshots button{width:max(40px,3em)}
+  #prologue .momentPost .narration{margin:0 0 .16em}
+  .momentStack .exchange{margin-top:.33em}
+}
+@media(max-width:625px),(max-aspect-ratio:3/2){
+  #prologue[data-shot="4"] .reel img{object-position:18% 38%}
+  #prologue[data-shot="4"] .oldFriend{right:var(--far)}
+}
+/* Keep the pictures and full-size replies when the browser bars are visible. */
+@media(max-height:309px){
+  #opening[data-page=story] .brand{height:2rem;top:max(.25rem,var(--st,0px))}
+  .momentStack{top:max(32px,calc(var(--st,0px) + 26px))}
+  .momentBody{padding-block:.26em}
+  .momentText{display:grid;grid-template-columns:auto 1fr}
+  .momentText>*{grid-column:1/-1}
+  .momentText .snapshots{grid-column:1}
+  .momentText .postMeta{grid-column:2;align-self:center;height:40px;margin-left:.79em}
+  .momentText .comments{margin-top:.32em}
+  .momentStack .exchange>div{gap:.08em}
+}
+/* Keep all five voices and the choices at story size when text is enlarged.
+   The author and caption can share the first row above the camera roll. */
+@container post (height < 22.7em){
+  .momentTop{height:1.53em;padding-inline:.6em}
+  .momentBody{padding:.34em .54em .42em;column-gap:.4em;grid-template-columns:1.8em minmax(0,1fr)}
+  .momentText{grid-template-columns:max-content auto 1fr;align-items:center}
+  .momentText>strong{grid-column:1;grid-row:1;margin-right:.44em}
+  #prologue .momentPost .narration{grid-column:2/-1;grid-row:1;margin:0;line-height:1.26}
+  .momentText .snapshots{grid-column:1/3;grid-row:2;margin-top:.18em}
+  .momentText .snapshots button{width:max(40px,2.18em)}
+  .momentText .postMeta{grid-column:3;grid-row:2;margin-left:.25em}
+  .comments{margin-top:.32em;line-height:1.25;--indent:.33em}
+  .likes{padding-block:.06em .09em}
+  .likes b:not([aria-label],.selfLike){margin-right:-.32em}
+  .messages{padding-block:.09em}
+  .comments>p{padding-block:.09em .12em}
+  #prologue .momentStack .sentComment{padding-bottom:.15em}
+  .momentStack .exchange{margin-top:.34em;grid-template-columns:1fr 1.12fr;gap:.31em}
+  .momentStack .exchange small{letter-spacing:-.025em}
+  .momentStack .exchange>div{gap:.08em}
+  #prologue[data-shot="4"] .exchange button{min-height:max(1.88em,40px)}
+}
+@container post (width < 24.8em){
+  .likes{display:block}
+  .likes svg{float:left}
+}
+@container post (width < 21em){
+  .likes b:not([aria-label],.selfLike){margin-right:-.42em}
+  .likes{letter-spacing:-.025em}
+}
+@container post (height < 18.8em){
+  .messages{max-height:max(1.5em,calc(100cqh - 14.6em));overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
+}

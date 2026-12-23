@@ -1,0 +1,43 @@
+/* 沿用现场字幕的纸黄、薄荷色与镜头留白。 */
+#prompt.debutPanel .body{width:43%!important;max-width:39rem!important;bottom:11%!important;max-height:82%;overflow-y:auto;scrollbar-width:thin;pointer-events:auto;touch-action:pan-y}
+.debutPanel .heading{margin:.48rem 0 .7rem}
+.demoHint,.songNotes{font-size:1.03rem;line-height:1.58;margin-top:.75rem;color:var(--cream)}
+.demoHint b,.songNotes strong{color:var(--sun)}
+#prompt.panel.clueBook{background:linear-gradient(90deg,#041826f5,#05192cee 30%,#061829ac 52%,transparent 76%),linear-gradient(transparent 64%,#051728a6)}
+#prompt.debutPanel.clueBook .body{width:47%!important;max-width:43rem!important;bottom:10%!important;max-height:83%;font-family:var(--ui-type)}
+.clueBook .noteRule{color:var(--cream);font-size:1.04rem;line-height:1.5}
+.clueBook .noteNow{border-left:.21rem solid var(--mint);background:linear-gradient(90deg,#509f9c35,transparent);padding:.65rem .92rem;margin:1rem 0 .9rem;font-size:1.12rem;line-height:1.53;color:var(--white)}
+.clueBook .noteNow b{color:var(--mint);margin-right:.9rem}
+.songNotes>div{border-top:1px solid #ffffff45;padding:.68rem 0}
+.songNotes span{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.songNotes small{font-size:.99rem;flex-shrink:0;color:var(--cream)}
+.songNotes strong{font-size:1.26rem;line-height:1.44}
+.songNotes p{font-size:1.09rem;line-height:1.55;margin:.24rem 0 0;color:var(--white);font-variant-numeric:tabular-nums;white-space:pre-line}
+.songNotes .noteFit{color:var(--cream);font-size:1.01rem}
+.songNotes .noteFit b{color:var(--mint)}
+.debutBars,.fanLine{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.15rem;font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+.debutBars strong,.fanLine b{display:block;font-size:1.76rem;color:var(--mint);line-height:1.3}
+.debutBars i{display:block;margin:.25rem 0;height:.25rem;background:linear-gradient(90deg,var(--mint) var(--v),#fff3 var(--v))}
+.debutTrial{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 .5rem;margin-top:.7rem;padding-top:.42rem;border-top:1px solid #fff4;color:var(--cream);font-size:1rem;line-height:1.38}
+.debutTrial b{color:var(--sun);white-space:nowrap;font-size:1.1rem}
+.debutTrial strong{font-size:1.95rem;line-height:1.1;font-variant-numeric:tabular-nums;vertical-align:-.07em}
+.debutTrial+.debutBars{margin-top:.46rem}
+.judges,.cutList{border-bottom:1px solid #fff5;margin-top:.78rem}
+.judges>div,.cutList>div{display:grid;grid-template-columns:4.6rem 2.5rem 1fr;align-items:center;gap:.6rem;font-size:1.02rem;line-height:1.46;border-top:1px solid #fff5;padding:.54rem 0}
+.judges strong,.kept strong{font-size:1.41rem;color:var(--mint);font-variant-numeric:tabular-nums}
+.cutList>div{grid-template-columns:3rem 1fr 3rem 4rem;padding:.36rem 0}
+.cutList em,.cutList strong{text-align:right}
+.cutList .omit{color:#d4dee8}
+.cutList .kept strong{font-size:1.14rem}
+.debutPanel .feed{margin:.85rem 0;line-height:1.42}
+.debutPanel .tally{margin-top:.4rem;font-size:3.85rem}
+.fanLine{grid-template-columns:repeat(3,1fr);margin-top:.93rem}
+.fanLine b{font-size:1.45rem}
+#prompt.debutPanel .replies,#prompt.musicPanel .replies{max-height:86%;overflow-y:auto;scrollbar-width:thin;pointer-events:auto;touch-action:pan-y;padding:3px}
+@media(max-height:500px),(max-aspect-ratio:3/2){
+  #prompt.debutPanel .body{width:48%!important;bottom:7%!important;max-height:87%}
+  .debutPanel .tally{font-size:2.9rem;margin-top:.1rem}
+  .debutPanel .heading{font-size:2.05rem;margin:.2rem 0}
+  .debutPanel .demoHint,.debutPanel .feed,.debutBars,.fanLine,.judges,.cutList,.debutPanel .takeSheet{margin-top:.4rem}
+  .judges>div,.cutList>div{padding:.28rem 0}
+}

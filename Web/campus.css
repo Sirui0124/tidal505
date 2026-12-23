@@ -1,0 +1,154 @@
+/* 排练进度像场记的随身笔记，留出正中人物和下方操作区。 */
+#setlist{position:absolute;right:3.1%;top:14%;color:var(--white);font-weight:600;text-shadow:var(--shadow)}
+#setlist:empty{display:none}
+.score small{color:var(--cream);font-size:.79rem;line-height:1.14;display:block;padding:.1rem 0 .31rem}
+#vitals .wellbeing{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;gap:.12rem;pointer-events:auto}
+.wellbeing b{margin-left:.24rem}
+.wellbeing small{font-size:.74rem;color:var(--mint);white-space:nowrap}
+.wellbeing.due small,.wellbeing:hover small{color:var(--sun)}
+/* 常驻只显示三项基本功。含义和练法在点开后查看。 */
+#vitals .abilities{
+  order:1;display:flex;align-items:center;gap:.76em;white-space:nowrap;
+  font-size:clamp(13px,.9rem,18px);font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 2px #03111d,0 0 .32em #031421ed,0 .08em .62em #041326b3
+}
+#vitals .abilities .ability{
+  display:inline-flex;align-items:baseline;gap:.32em;padding:.42em 0;
+  font-size:inherit;line-height:1.25;font-weight:600;color:var(--white)
+}
+#vitals .ability b{font:inherit;color:inherit;font-weight:700;min-width:3ch;text-align:left}
+#vitals .ability.changed b{color:var(--mint)}
+#vitals .abilities .ability:is(:hover,:focus-visible){color:var(--sun)}
+/* 基本功的细节收进岛上指南。左边查分数，右边看当前这首歌和下一次练习。 */
+.guide[data-page="3"]{width:min(77vw,52em);font-size:clamp(14px,1.08rem,24px);font-variant-numeric:tabular-nums}
+#skillSheet .skillIntro{margin:.3em 0 1.28em;color:#deebe9}
+.skillTabs{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffffff40}
+.skillTabs button{display:flex;align-items:baseline;justify-content:center;gap:.8em;padding:.82em 0;font-size:.93em;color:#d8e6e8}
+.skillTabs strong{font-size:1.22em;font-weight:700}
+.skillTabs button[aria-pressed=true]{color:var(--sun);box-shadow:inset 0 -2px var(--sun)}
+.skillTabs button:is(:hover,:focus-visible){color:var(--sun);outline-offset:-2px}
+.skillBody{display:grid;grid-template-columns:1.1fr 1fr;gap:3em;margin:1.55em 0 1.6em}
+.skillBody h3{font-size:1.13em;color:var(--cream);font-weight:700;margin-bottom:.55em}
+.skillBody dl>div{display:flex;align-items:baseline;gap:.8em}
+.skillBody dd{margin:0}
+.skillLevels>div{padding:.55em 0;border-top:1px solid #ffffff21}
+.skillLevels dt{flex:0 0 4em;color:#c0d5da}
+.skillLevels [aria-current],.skillLevels [aria-current] dt{color:var(--mint);font-weight:700}
+.skillUse{border-left:1px solid #ffffff35;padding-left:2em}
+.skillLesson{margin-top:1.05em;padding-top:.85em;border-top:1px solid #ffffff35}
+.skillLesson h4{display:inline;font-weight:700}
+.skillLesson small{margin-left:.95em;font-size:.87em;color:#c0d5da;white-space:nowrap}
+.skillLesson dl{margin-top:.5em}
+.skillLesson dl>div{justify-content:space-between;padding:.17em 0}
+.skillLesson b{color:var(--mint)}
+.skillNote{color:#ccdddf;font-size:.9em;margin-top:.9em}
+@media(max-height:660px){
+  .skillBody{margin:.85em 0}
+  .skillLevels>div{padding:.38em 0}
+}
+@media(max-aspect-ratio: 17/10),(max-height:500px){
+  #vitals{gap:.82rem}
+  #vitals .stat{font-size:.91rem}
+  #vitals .wellbeing small{font-size:.8rem}
+}
+@media(max-width:740px),(max-aspect-ratio: 7/5){
+  #vitals{gap:.48rem}
+  #vitals .stat{font-size:.82rem;gap:.12rem}
+}
+.score{display:grid;gap:.34rem;min-width:11.2rem;padding:.61rem .68rem .79rem 2.12rem;
+  text-align:right;background:linear-gradient(90deg,transparent,#06192bbc 32%,#10243591 92%,#10243511);font-variant-numeric:tabular-nums}
+.score i{font-style:normal;color:var(--sun)}
+.score strong,.score span,.pickScore{display:flex;align-items:center;gap:.47rem}
+.score strong,.pickScore{justify-content:flex-end;white-space:nowrap;font-size:1.08rem;color:#fff0ba}
+.score svg,.callKey svg{width:1.13rem;height:1.13rem}
+.score span{font-size:.9rem}
+.score u{height:.3rem;width:4.06rem;background:#c6e4f93b;display:block;box-shadow:0 1px .42rem #09182866}
+.score u i{display:block;height:100%;background:var(--mint);transition:width .41s ease-out}
+.score b{margin-left:auto;width:2.52rem;color:var(--mint);font-size:.89rem}
+.score:hover strong,.pickScore:hover,.callKey:hover{color:var(--sun)}
+.lights{color:#ffeecf;white-space:nowrap}
+.lights.soon{color:#ffab87}
+#heading .place small{white-space:nowrap}
+#list .mapMenu{max-height:87vh;height:auto;justify-content:flex-start;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y}
+#list .mapMenu>*{flex-shrink:0}
+.mapMenu .routeButton{padding:.39rem .12rem}
+.mapMenu:has([data-click="go:cart"]) h2{margin-bottom:.44rem}
+.mapMenu:has([data-click="go:cart"]) .caption{margin:.65em 0 0}
+.mapMenu .routeButton:hover,.mapMenu .routeButton:focus{color:var(--sun)}
+.mapMenu .caption{font-size:.92rem}
+.callSheet{position:relative;isolation:isolate;width:min(41.2rem,83vw);max-height:87%;overflow:auto;
+  background:linear-gradient(112deg,#f7eed9,#fffaf0 65%,#f4eddc);box-shadow:0 1rem 6rem #0006;
+  padding:1.56rem 2.38rem 1.64rem;color:#142e44;scrollbar-width:thin;touch-action:pan-y;
+  font-variant-numeric:tabular-nums;overscroll-behavior:contain}
+.callSheet *{text-shadow:none;touch-action:pan-y}
+.callSheet header,.callSheet h2,.callSheet button{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.callSheet header{border-bottom:2px solid #16364a;padding-bottom:.56rem;font-size:.9rem;font-weight:650;letter-spacing:.067rem}
+.callSheet h2{font-size:1.84rem;margin:1.01rem 0 .4rem}
+.callSheet h2 small{font-size:1.03rem;color:#bd4829;rotate:2deg;border:2px solid;padding:.17rem .58rem}
+.callSheet p{font-size:1.03rem;font-weight:600;margin:.2rem 0 1rem}
+.callSheet button{width:100%;border-bottom:1px solid #19344c38;padding:.69rem .44rem;
+  text-align:left;font-weight:700;font-size:1.11rem;line-height:1.5}
+.callSheet button>b{font-size:1rem;white-space:nowrap;color:#145c69}
+.callSheet button small{font-weight:500;font-size:.91rem;color:#43586a;display:block}
+.callSheet button.planNow{background:#ffe589;border:none;padding:.62rem .63rem}
+.callSheet button:hover,.callSheet button:focus-visible{background-color:#ffedb2;outline-color:#115072}
+.callSheet footer{font-size:.89rem;margin-top:.85rem;line-height:1.66;color:#415062}
+.takeSheet{margin-top:1.05rem;max-width:24em}
+.takeSheet div{display:grid;grid-template-columns:3.9rem 1fr 3.7rem;font-weight:650;align-items:center;line-height:2.2rem;border-top:1px solid #fffc;font-size:1.04rem}
+.takeSheet span{font-weight:500}
+.takeSheet em{color:var(--mint);text-align:right;font-style:normal}
+#prompt.musicPanel .body{bottom:15%!important}
+#prompt.musicPanel .say,#prompt.canteen .say{font-family:var(--story-type);font-size:1.46rem;line-height:1.46}
+#prompt .reply small{line-height:1.48}
+#app .callKey{color:#ffebb1}
+.touch #setlist{right:var(--sr);top:15%}
+.touch .score{min-width:8.9rem;padding:.45rem .26rem .66rem 1.07rem}
+.touch .score span{font-size:1rem;gap:.35rem}
+.touch .score u{width:3.42rem}
+.touch .score b{font-size:.96rem}
+.touch #controls .callKey{gap:.25rem}
+.touch #controls{gap:.9rem}
+.touch .callSheet{max-height:92vh;width:61vw;padding:1rem 1.66rem}
+.touch .callSheet button{padding:.39rem .58rem;font-size:1.14rem;min-height:34px}
+.touch .callSheet h2{margin:.39rem 0;font-size:1.53rem}
+.touch .callSheet p,.touch .callSheet footer{font-size:1.01rem;margin:.36rem 0}
+.touch .callSheet button small{font-size:1rem}
+.touch #prompt.musicPanel .body{bottom:10%!important;max-height:84%}
+@media(max-height:440px){.takeSheet{margin-top:.46rem}.takeSheet div{line-height:2rem}.callSheet header{padding-bottom:.25rem}}
+@media(max-aspect-ratio: 1.78){.touch .callKey svg{display:none}.touch #controls{gap:.58rem}.touch .score{font-size:.96rem}}
+
+/* Keep the light on the vendor. Contrast belongs under the two text areas. */
+#prompt.snackOrder{
+  background:radial-gradient(ellipse 49% 39% at 6% 95%,#082032f7 0%,#071e2fdb 45%,#061e2d87 67%,transparent 100%),
+             radial-gradient(ellipse 32% 40% at 92% 96%,#061d2fc9 0%,#0722349e 54%,transparent 100%);
+  text-shadow:0 .09rem .36rem #061a2bd9;
+}
+#prompt.snackOrder .body{left:5.3%;bottom:8.6%;max-width:42%;width:max-content}
+#prompt.snackOrder .tagline{letter-spacing:.06em;color:var(--sun);font-size:1.08rem}
+#prompt.snackOrder .say{font:500 2.02rem/1.42 var(--story-type);margin:.59rem 0 .54rem -.43em;letter-spacing:.015em}
+#prompt.snackOrder .caption{font-size:1rem;line-height:1.6;font-weight:500;margin:0;color:#fff9e9}
+#prompt.snackOrder .replies{right:5.2%;bottom:6.9%;width:29.8%;max-width:28rem;gap:.42rem}
+/* Keep the time and money at their exact field anchors, including the team phase's pocket. */
+#field.cartStatus{background:linear-gradient(180deg,#0016279e,#0016276b 8%,transparent 17%)}
+#field.cartStatus>:not(#heading,#vitals,#controls){display:none!important}
+#field.cartStatus #controls{visibility:hidden}
+#field.cartStatus.pocketBalance #controls{z-index:1}
+#field.cartStatus.pocketBalance #controls .satchelKey{visibility:visible}
+#field.cartStatus.pocketBalance~#prompt:is(.snackOrder,.snackDance) .body{bottom:max(10.8%,4.6rem)}
+#prompt.snackOrder .reply:not(.back){min-height:5.48rem;gap:.92rem;padding:.75rem 1.18rem .78rem 1.12rem;font-size:1.38rem}
+#prompt.snackOrder .reply:not(.back) span{flex:1}
+#prompt.snackOrder .reply:not(.back) small{font-size:min(.99rem,1.27vw);text-wrap:balance;letter-spacing:0;opacity:1;font-weight:530}
+#prompt.snackOrder .grillIcon{width:3.52rem;height:3.52rem;filter:drop-shadow(0 .095rem .065rem #74372736)}
+#prompt.snackOrder .reply:disabled{opacity:1;color:#fffcf8}
+#prompt.snackOrder .reply:disabled::before{background:#102b3bdf}
+#prompt.snackOrder .reply:disabled small{color:#ffe293}
+#prompt.snackOrder .reply:disabled svg:not(.grillIcon){display:none}
+#prompt.snackOrder .reply:disabled .grillIcon{filter:grayscale(.52)}
+#prompt:is(.snackOrder,.snackDance) .reply.back{align-self:flex-end;width:auto;font-size:1.04rem;padding:.44rem 1rem}
+#prompt:is(.snackOrder,.snackDance) .reply.back::before{background:#082232b5;border-radius:.32rem;clip-path:none}
+
+#prompt.snackDance .body{left:5.3%;bottom:7%;width:auto;max-width:40%;padding:.8rem 1.3rem .85rem;background:#092535db;border-radius:.4rem}
+#prompt.snackDance .tagline{font-size:.93rem}
+#prompt.snackDance .say{font:650 1.18rem/1.44 var(--ui-type);margin:.11rem 0 0;font-variant-numeric:tabular-nums}
+#prompt.snackDance .replies{right:5.2%;bottom:7%;width:14.2rem;gap:.44rem}
+#prompt.snackDance .reply.back svg{rotate:0deg}

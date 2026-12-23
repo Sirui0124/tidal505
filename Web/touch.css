@@ -1,0 +1,101 @@
+#walkPad,#paceToggle,#rotatePhone{display:none}
+.no-full [data-click=full]{display:none}
+html.touch{font-size:clamp(10px,min(1.5vw,2.85vh),17px);-webkit-text-size-adjust:100%;--sl:max(env(safe-area-inset-left,0px),3.3vw);--sr:max(env(safe-area-inset-right,0px),3.3vw);--foot:max(3.3vh,env(safe-area-inset-bottom,0px));--pad:clamp(88px,26.5vh,130px);-webkit-user-select:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.touch body,.touch #app{touch-action:none}
+/* Safari can keep 100vh taller than the visible stage while its toolbar is open. */
+.touch #welcome{display:block;height:100%;height:100dvh}
+.touch #opening[inert]{visibility:hidden}
+.touch button{touch-action:manipulation}
+.touch kbd{display:none}
+.touch #walkPad{position:absolute;display:grid;place-items:center;bottom:var(--foot);left:var(--sl);width:var(--pad);height:var(--pad);border-radius:50%;border:1.5px solid #fff8;background:radial-gradient(circle,#10293488,#15334459);box-shadow:0 2px 12px #12233242,inset 0 1px 3px #f5ffff3d;pointer-events:auto;touch-action:none}
+.touch #paceToggle{
+ position:absolute;left:calc(var(--sl) + var(--pad) * .89 + 2px);bottom:calc(var(--foot) + var(--pad) * .82 - 8px);
+ display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--white);
+ background:linear-gradient(155deg,#16354570,#0a223596);border:1px solid #ffffff70;
+ box-shadow:0 2px 8px #12233238,inset 0 1px 3px #f5ffff26
+}
+.touch #paceToggle svg{width:25px;height:25px;stroke-width:2.15;filter:drop-shadow(0 1px 2px #071c2e80)}
+.touch #paceToggle[aria-pressed=true]{color:var(--sun)}
+.touch #paceToggle[aria-pressed=false] .jogIcon,.touch #paceToggle[aria-pressed=true] .walkIcon{display:none}
+.touch #walkPad i{width:45%;height:45%;border-radius:50%;background:linear-gradient(150deg,#fffffff2,#c8dfebbe);box-shadow:0 2px 9px #1022306b;pointer-events:none}
+.touch #walkPad:before,.touch #walkPad:after{content:"";position:absolute;width:9%;height:9%;border-left:2px solid #ffffffc9;border-top:2px solid #ffffffc9;transform:rotate(45deg);top:8%}
+.touch #walkPad:after{top:auto;bottom:8%;transform:rotate(225deg)}
+.touch #walkPad.held{border-color:#fff}
+.touch #walkPad.run i{background:var(--sun)}
+.touch #controls{left:calc(var(--sl) + var(--pad) + 1.2rem);bottom:var(--foot);gap:1.2rem;font-size:1.16rem}
+.touch #controls button,.touch #options button,.touch #broadcast .skip,.touch #sub button{min-height:38px}
+.touch #toolbar{right:var(--sr)}
+.touch #heading,.touch #trail{left:var(--sl)}
+.touch #options{right:var(--sr);bottom:var(--foot)}
+.touch #action .command,.touch #return .command{min-height:42px;font-size:1.3rem;padding:.75rem 1.6rem;color:var(--deep);background:var(--sun);text-shadow:none;clip-path:polygon(3% 5%,100% 0,97% 94%,0 100%);justify-content:center}
+.touch #return{right:var(--sr);bottom:calc(var(--foot) + 3.8rem)}
+.touch #app #toolbar{right:var(--sr);gap:0;top:calc(4.6% - 5px)}
+.touch #toolbar button{width:36px;height:36px}
+.touch #vitals{right:calc(var(--sr) + 122px)}
+.touch #toolbar button[data-click=full]{width:42px;height:40px}
+.touch #toolbar button[data-click=full] svg{width:21px;height:21px}
+.touch #toolbar [data-click=full][aria-pressed=true]{color:var(--sun)}
+.touch #welcome::part(fullscreen){display:flex;align-items:center;justify-content:center;gap:.38em;min-height:38px;padding:0 .8em;font:600 clamp(13px,3.5vh,18px)/1 var(--ui-type);white-space:nowrap;color:var(--white);background:#061e328c;border:1px solid #ffffff70;border-radius:.35em;touch-action:manipulation;cursor:pointer}
+.touch #screenTip{position:absolute;z-index:25;top:max(4%,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:min(78vw,36rem);padding:.75em 1.15em;font-size:max(14px,1.16rem);line-height:1.55;background:#061e32f5;color:var(--white);border-radius:.45rem;box-shadow:0 .3em 1em #07152155}
+.touch #trail{top:max(14%,5rem);gap:0}
+.touch #trail button{min-height:31px}
+.touch #trail .task{font-size:clamp(14px,1.3rem,20px);line-height:1.35}
+.touch #trail .task:not(.danger){padding:0 1.5rem 0 .45rem;margin-left:-.45rem;background:linear-gradient(90deg,#071c2e99 0%,#071c2e70 75%,transparent)}
+.touch #trail .task small{font-size:.84em}
+.touch .site{min-width:56px;min-height:38px}
+.touch .site b{font-size:clamp(14px,1.23rem,20px);text-shadow:0 1px 2px #031421,0 0 .35rem #031421,0 0 .7rem #071a29c9}
+.touch .site.person b{font-size:clamp(14px,1.27rem,21px)}
+.touch .site .dist,.touch .site small{font-size:clamp(12px,1.03rem,17px)}
+.touch .site .dist{margin-left:0}
+.touch .site small:empty{display:none}
+.touch .replies,.touch .panel .replies{width:34%;right:max(var(--sr),4%);max-height:88%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;align-items:stretch}
+.touch .reply{flex-shrink:0;touch-action:pan-y}
+.touch .panel .body,.touch #prompt .body{max-height:86%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;left:max(5%,var(--sl))!important}
+.touch .panel .body{bottom:12%!important;width:47%!important}
+.touch .mapMenu{max-height:86vh;height:auto!important;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;justify-content:flex-start}
+.touch .mapMenu button,.touch .mapMenu h2,.touch .mapMenu .caption{touch-action:pan-y;flex-shrink:0}
+.touch .mapMenu h2{margin-bottom:.4rem;font-size:1.68rem}
+.touch .mapMenu .caption{display:none}
+.touch .mapArt{width:min(52vw,98vh)}
+.touch #action{bottom:calc(var(--foot) + 3.7rem)}
+.touch #controls button[data-click=help]{display:none}
+.touch #loading{bottom:calc(var(--foot) + 1rem)}
+.touch .reply{min-height:38px}
+.touch #intro,.touch #travel,.touch .brand{left:max(5.7%,var(--sl))}
+.touch #intro{bottom:max(4.5%,var(--foot))}
+.touch .timestamp{right:max(4.6%,var(--sr))}
+.touch #broadcast .skip,.touch #sub button{right:var(--sr);bottom:var(--foot);min-width:58px}
+.touch .mapDot.me{translate:-50% 61%;width:.91rem;height:.91rem;box-shadow:0 0 0 .15rem #14253466}
+.touch #notices{font-size:1.02rem}
+@media(max-height:330px){
+ .touch #intro h2{font-size:2.14rem}
+ .touch #intro p{font-size:.98rem}
+ .touch .mapMenu{max-height:96vh}
+ .touch .mapMenu .tagline{display:none}
+ .touch #trail{top:4.84rem}
+ .touch #return{bottom:calc(var(--foot) + 3.6rem)}
+}
+@media(max-height:280px){
+ .touch #intro p,.touch .mapMenu h2{display:none}
+ .touch #intro h2{font-size:1.92rem}
+}
+.touch .close{min-height:38px;right:var(--sr);top:3%}
+.touch .guide{width:min(76vw,42em);max-height:90dvh;font-size:clamp(12px,1.2rem,20px)}
+.touch .guide .picture{display:flex;align-items:center;gap:.5em}
+.touch .picture strong{color:var(--mint);font-size:1em}
+.touch #list .picture button{min-height:38px;min-width:3.65em;padding:.27rem .42rem;border-bottom:2px solid transparent}
+.touch #list .picture button[aria-pressed=true]{border-color:var(--sun);color:var(--sun);font-weight:750}
+@media(max-width:690px){.touch #list .picture button{min-width:3.03em}}
+
+.touch .mapMenu{width:30%}
+.touch .mapMenu .routeButton{min-height:clamp(30px,8.9vh,44px);padding:.4rem .19rem}
+.touch .mapDot{padding:.65rem .8rem}
+.touch .mapDot.me{pointer-events:none}
+@media (orientation:portrait){
+ .touch #app #rotatePhone{display:flex;inset:0;z-index:99;pointer-events:auto;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:16px;background:linear-gradient(180deg,#051b33a8,#082038b8 35%,#031727ef 80%),url('Open/case.webp') 52% 49% / cover}
+ #rotatePhone b{font-size:26px;letter-spacing:.05em}
+ #rotatePhone span{color:var(--cream);font-size:15px}
+ #rotatePhone i{width:68px;height:36px;border:3px solid var(--sun);border-radius:8px;transform:rotate(-90deg);position:relative;margin-bottom:22px;animation:turnDevice 3s ease-in-out infinite}
+ #rotatePhone i:after{content:"";position:absolute;right:4px;top:10px;height:10px;width:3px;background:var(--sun);border-radius:2px}
+ @keyframes turnDevice{0%,12%{transform:rotate(-90deg)}50%,93%{transform:none}100%{transform:rotate(-90deg)}}
+}

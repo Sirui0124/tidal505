@@ -1,0 +1,46 @@
+#voyage{position:fixed;z-index:250;left:max(6px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));display:flex;gap:.38rem;align-items:end;font:600 14px system-ui}
+#voyage button,#tide-list button{padding:.62em .9em;background:#092739ee;color:#d6fff7;border:1px solid #e8f7ff42;border-radius:9px;font:inherit;cursor:pointer}
+#voyage #tide-menu{padding:.05em .4em;font-size:22px;opacity:.8}
+#tide-list{background:#0b2133;color:#fff;width:min(90vw,890px);border:1px solid #ffffff42;border-radius:16px;max-height:86dvh;margin:auto;padding:1rem;font:500 clamp(14px,1.25vw,18px) system-ui}
+#tide-list::backdrop{background:#02131ccd}#tide-list header{display:flex;align-items:center;justify-content:space-between}
+#tide-list input{box-sizing:border-box;color:#fff;background:#152f42;width:100%;margin:.6em 0;padding:.6em;border:1px solid #8bd6d2;font:inherit;border-radius:.4em}
+#tide-list section{height:54dvh;overflow:auto}#tide-list article{display:grid;grid-template-columns:3em 5em 1.5fr 1fr 1fr;gap:.25rem;padding:.7em 0;border-top:1px solid #ffffff21}
+#tide-list article span:nth-child(2){color:#ffdf72}
+#prologue .reel img{position:absolute;inset:0;width:200%;height:200%;min-width:200%;min-height:200%;max-width:none;max-height:none;object-fit:cover;object-position:50% center}
+#prologue .reel img:nth-child(2),#prologue .reel img:nth-child(4){left:-100%}
+#prologue .reel img:nth-child(3),#prologue .reel img:nth-child(4){top:-100%}
+#prologue .reel img:nth-child(5){width:100%;height:100%;min-width:100%;min-height:100%}
+img[src$="#face0"],img[src$="#pair0"]{object-fit:cover!important;object-position:0 center!important}
+img[src$="#face1"]{object-fit:cover!important;object-position:50% center!important}
+img[src$="#face2"],img[src$="#pair1"]{object-fit:cover!important;object-position:100% center!important}
+#bags .print{background-image:url(Open/looks505.png)}
+.portraitLin{background-image:url(../assets/cast-sheet.png);background-position:0 center}
+.snap0,.snap2{background-image:url(Open/chapter.png);background-size:354% 200%}
+.snap0{background-position:22% 100%}.snap2{background-position:100% 100%}
+.snap1{background:url(../assets/tide.svg) no-repeat center/65% #13344d}
+
+[data-lead="g001"]{--chapter:url(Open/g001.png);--avatar:50%}
+[data-lead="g002"]{--chapter:url(Open/g002.png);--avatar:100%}
+.portraitLin{background-position:var(--avatar,0%) 26%;background-size:307% auto}
+.snap0{background-image:var(--chapter,url(Open/chapter.png))}
+.snap1{background-size:43% auto;position:relative;display:grid!important;place-items:center}
+.snap1::after{content:'潮汐 505　·　入营通知';position:absolute;color:#ffdf90;bottom:12%;font-size:clamp(3px,1.25vw,21px);white-space:nowrap}
+.snapshots .snap1::after{display:none}
+.snap2{background:url(Open/case.webp) center /cover no-repeat}
+#sub .bedStory[data-memory=onair]::before,#sub .bedStory[data-memory=sing]::before{background-image:var(--chapter,url(Open/chapter.png));background-size:200% auto;background-position:0 100%}
+#sub .bedStory[data-memory=sing]::before{background-position:0 0}
+#tide-list .graduates{color:#ffe590;background:#ffe5900c}
+#tide-list p{font-size:.85em;line-height:1.5;color:#abcfda;margin:.4rem 0}
+
+/* Voice lesson results sit below faces, above the action hint. */
+#app #notices.vocalNote:not(:has(.dormNote)){justify-content:flex-end;padding:0 0 21vh}
+#app #notices.vocalNote>div{font-size:clamp(12px,2.35vh,18px);line-height:1.32;max-width:63vw;padding:.36em 1.75em}
+/* Three portraits share one sheet. Show a single 4:5 print on the admission badge. */
+.pass .idFace{width:12.28em;height:15.35em;margin-inline:auto;align-self:center}
+.pass .idFace img[src*="cast-sheet.png"]{display:block;width:300%;max-width:none;height:100%;object-position:50% 15%!important}
+.pass .idFace img[src$="#face1"]{margin-left:-100%}
+.pass .idFace img[src$="#face2"]{margin-left:-200%}
+/* The four-quadrant film sheet must not double WebKit's scrollable
+   viewport when the action moves from the last scene to the post. */
+#prologue .reel{overflow:hidden;overflow:clip}
+#app:has(#opening:not([hidden])){overflow:clip}
