@@ -392,7 +392,7 @@ const IslandLife=(()=>{
       const skip=()=>welcome('phones');
       const toPlaza=()=>{releaseDesk();field()};
       const friend=Tide.byRole.zhou.name;
-      const meet=s.reply==='rival'?friend+'说，今晚练习室见。':s.reply==='seat'?friend+'替你把靠窗的箱子搬下船了。':'你的登岛证里夹着一张'+Tide.origin.item+'。';
+      const meet=s.reply==='rival'?friend+'说，今晚练习室见。':s.reply==='seat'?friend+'替你把靠窗的箱子搬下船了。':'你的登岛证里夹着一'+Tide.origin.unit+Tide.origin.item+'。';
       const address=who=>{s.postcard=who;skip()};
       if(key==='desk')ask({style,speaker:'签到员',tag:'潮汐岛 · 码头邮亭',text:'047 号，'+Tide.byRole.lin.name+'？'+meet,
         options:[opt('到！领取明信片',()=>welcome('rules')),back(skip,'先办寄存')]});

@@ -256,8 +256,8 @@ const CampEpisode=(()=>{
         return story(finish.lastPic,'初舞台尾声',('047　'+Tide.byRole.lin.name+''),finish.last,next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:'下一站　·　第 7 天，主题曲教学'});
       }
       if(page==='saltMail'&&s.postcard){
-        return story(s.postcard==='home'?'closing1':'closing2','海盐邮亭　·　第一张舞台照',Tide.mailTo(s),Tide.mailText(s),
-          next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:Tide.origin.item+'　/　潮汐岛寄出'});
+        return story(s.postcard==='home'?'closing1':'closing2','海盐邮亭　·　第一张舞台照',s.postcard==='home'?Tide.origin.voice:Tide.mailTo(s),Tide.mailText(s),
+          next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:'回信来自　'+(s.postcard==='home'?Tide.origin.home:'603 寝室')});
       }
       throw Error('未找到初舞台镜头');
     }

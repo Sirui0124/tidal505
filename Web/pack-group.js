@@ -11041,7 +11041,7 @@ const IslandLife=(()=>{
       const skip=()=>welcome('phones');
       const toPlaza=()=>{releaseDesk();field()};
       const friend=Tide.byRole.zhou.name;
-      const meet=s.reply==='rival'?friend+'说，今晚练习室见。':s.reply==='seat'?friend+'替你把靠窗的箱子搬下船了。':'你的登岛证里夹着一张'+Tide.origin.item+'。';
+      const meet=s.reply==='rival'?friend+'说，今晚练习室见。':s.reply==='seat'?friend+'替你把靠窗的箱子搬下船了。':'你的登岛证里夹着一'+Tide.origin.unit+Tide.origin.item+'。';
       const address=who=>{s.postcard=who;skip()};
       if(key==='desk')ask({style,speaker:'签到员',tag:'潮汐岛 · 码头邮亭',text:'047 号，'+Tide.byRole.lin.name+'？'+meet,
         options:[opt('到！领取明信片',()=>welcome('rules')),back(skip,'先办寄存')]});
@@ -12620,8 +12620,8 @@ const CampEpisode=(()=>{
         return story(finish.lastPic,'初舞台尾声',('047　'+Tide.byRole.lin.name+''),finish.last,next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:'下一站　·　第 7 天，主题曲教学'});
       }
       if(page==='saltMail'&&s.postcard){
-        return story(s.postcard==='home'?'closing1':'closing2','海盐邮亭　·　第一张舞台照',Tide.mailTo(s),Tide.mailText(s),
-          next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:Tide.origin.item+'　/　潮汐岛寄出'});
+        return story(s.postcard==='home'?'closing1':'closing2','海盐邮亭　·　第一张舞台照',s.postcard==='home'?Tide.origin.voice:Tide.mailTo(s),Tide.mailText(s),
+          next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:'回信来自　'+(s.postcard==='home'?Tide.origin.home:'603 寝室')});
       }
       throw Error('未找到初舞台镜头');
     }

@@ -8,7 +8,7 @@ const LinLines=(()=>{
     prologue:[
       ...origin.scenes.map(([when,where,a,b,quote])=>({when,where,lines:[a,b],quote})),
       {when:'23:47',where:'海盐505  ·  候补来电',
-       lines:['“'+self+'吗？有一张明早的船票空出来了。”','你把那张'+origin.item+'塞进登岛证。'],
+       lines:['“'+self+'吗？有一张明早的船票空出来了。”','你把那'+origin.unit+origin.item+'塞进登岛证。'],
        quote:'“潮汐岛，第一班船。你来吗？”',reply:'来。把票留给我。'},
       {when:'23:48',where:friend+'赞了你的朋友圈',
        lines:['明早上岛。欠你们一张舞台照。','和'+friend+'上回同台，还是在海边的小剧场。'],
@@ -112,7 +112,7 @@ const LinLines=(()=>{
     }[s.song?.id];
     const memory=[
       ...(song?[[self,song[0]],[friend,song[1]]]:[]),
-      [self,(song?'还有件事。':'睡不着。')+'你看，我把那张'+origin.item+'也带来了。'],
+      [self,(song?'还有件事。':'睡不着。')+'你看，我把那'+origin.unit+origin.item+'也带来了。'],
       [self,origin.night,'sing'],
       [friend,origin.echo]
     ];

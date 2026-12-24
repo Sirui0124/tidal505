@@ -514,7 +514,7 @@ const Admission=(()=>{
     papers.hidden=true;home.dataset.page='case';pack.open();
   }
   function ticket(s,resume){
-    if(traveling)return 3.56;
+    if(traveling)return 0;
     traveling=true;home.dataset.page='ticket';pack.seal(resume);
     el('arrive').hidden=resume||!window.IslandGame?.ready;
     past.hidden=el('replayStory').hidden=papers.hidden=el('intro').hidden=el('bags').hidden=el('return').hidden=true;
@@ -532,7 +532,7 @@ const Admission=(()=>{
     el('travel').innerHTML=resume?
       `<b>047，欢迎回来。</b>第 ${IslandSeason.day(s)} 天 · ${IslandSeason.ep(s).title}`:
       `<small>潮汐岛　·　入营通知</small><b>明早 ${start}，许愿池广场报到。</b><div>第一阶段　·　准备初舞台</div>`;
-    return resume?.28:3.56;
+    return resume?.28:matchMedia('(prefers-reduced-motion: reduce)').matches?.55:2.4;
   }
   signBtn.addEventListener('click',e=>{e.stopPropagation();sign()});
   el('planBack').addEventListener('click',()=>showPaper(false));
