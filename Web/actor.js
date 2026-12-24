@@ -11,9 +11,22 @@ const IslandWomen=(()=>{
   }catch(e){pair.reject(e)}
  }
  async function file(id){
-  const url=Tide.paths[id]
+  const packed=Tide.travel?.[id]
+  const url=packed||Tide.paths[id]
   if(!url)throw Error('角色没有绑定 '+id)
-  if(!url.endsWith('.js')){const r=await fetch(url);if(!r.ok)throw Error('载入失败 '+id);return r.arrayBuffer()}
+  if(!url.endsWith('.js')){
+   const ctrl=new AbortController()
+   const timer=setTimeout(()=>ctrl.abort(),30000)
+   try{
+    const r=await fetch(url,{signal:ctrl.signal})
+    if(!r.ok)throw Error('角色载入失败 '+id)
+    const body=await r.arrayBuffer()
+    return packed?await LocalIsland.inflate(body):body
+   }catch(e){
+    if(ctrl.signal.aborted)throw Error('角色载入超时，请检查网络后重试。')
+    throw e
+   }finally{clearTimeout(timer)}
+  }
   return new Promise((resolve,reject)=>{
    const el=document.createElement('script')
    pending.set(id,{resolve,reject})
@@ -44,7 +57,10 @@ const IslandWomen=(()=>{
   return src
  }
  function template(id){
-   if(!cache.has(id))cache.set(id,decode(id))
+   if(!cache.has(id))cache.set(id,decode(id).then(model=>{
+     Tide.ready.set(id,model)
+     return model
+   }).catch(e=>{cache.delete(id);throw e}))
    return cache.get(id)
  }
  function bind(root,id,role,extra=false){
@@ -75,33 +91,31 @@ const IslandWomen=(()=>{
    // Reuse the original textile maps and seams. Change only the panel
    // colours of this instance, never the GLB shared by another performer.
    if(Tide.byRole[role]||role==='047'){
-    const geo=mesh.geometry=mesh.geometry.clone(),pos=geo.attributes.position,v=geo.attributes.color,src=v.clone()
+    const dress=role==='047'?SaltWardrobe(root,all):null
+    const geo=dress?mesh.geometry:(mesh.geometry=mesh.geometry.clone()),pos=geo.attributes.position,v=geo.attributes.color,src=v.clone()
     let prev=''
     const t=new T.Color(),white=new T.Color(0xf6f2f0)
     mesh.fabric=(look,variant=0)=>{
      if(prev===look+':'+variant)return
      prev=look+':'+variant
-     const group=look==='chorus',stripe=look==='shirt',orange=look==='flare',dark=look==='leather'
-     const color=group?[0xd9a5bd,0xc1c8d8,0xe8b9cd][variant]:stripe?0x9db2d2:orange?0xf98244:dark?0x292432:0xce91ae
-     const main=new T.Color(color)
+     const group=look==='chorus'
+     if(dress){
+       dress(look)
+       if(CampProfiles.hasLook(look)){mesh.material.roughness=look==='leather'?.39:.72;return}
+     }
+     const main=new T.Color(group?[0x91cfc1,0xffbec0,0x89accb][variant]:0x50b2aa)
      for(let i=0;i<v.count;i++){
-      const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),b=src.getZ(i),r=src.getX(i),g=src.getY(i)
+      const y=pos.getY(i),b=src.getZ(i),r=src.getX(i),g=src.getY(i)
       if(y<.78)continue
       const edge=b>r*1.36||g>r*1.33||Math.max(r,g,b)<.44
-      t.copy(edge||orange||dark?main:white)
+      t.copy(edge?main:white)
       if(group&&!edge)t.lerp(main,.11)
-      if(stripe){
-        const f=Math.sin((x+.34*z)*308)
-        t.lerp(white,.19+.19*f).multiplyScalar(.86+.14*f)
-      }
-      if(orange&&((Math.abs(x)>.175&&Math.abs(y-1.159)<.011)||Math.abs(1.28+Math.abs(x)*.83-y)<.009))t.copy(white)
-      if(!dark&&Math.abs(y-(1.193-.19*Math.abs(x)))<.004)t.setHex(0xbfc6d0)
       const light=Math.min(1.04,.6+.47*Math.sqrt(Math.max(r,g,b)))
       t.multiplyScalar(light)
       v.setXYZ(i,Math.min(1,t.r),Math.min(1,t.g),Math.min(1,t.b))
      }
      v.needsUpdate=true
-     mesh.material.color.setHex(0xffffff);mesh.material.roughness=dark?.39:group?.53:.73
+     mesh.material.color.setHex(0xffffff);mesh.material.roughness=group?.53:.73
     }
     mesh.fabric('camp')
    }
@@ -138,15 +152,26 @@ const IslandWomen=(()=>{
    const own=!!Tide.paths[key]
    const stock={'greeter':'g003','leader':'g007','coach':'g009','cook':'g005','vendor':'g012'}
    const n=Array.from(id).reduce((v,c)=>((v*31+c.charCodeAt(0))>>>0),0)%10+3
-   const source=own?Tide.ready.get(key):Tide.ready.get(stock[id]||'g'+String(n).padStart(3,'0'))||W.actor.master
-   const actor=bind(T.cloneSkinned(source||W.actor.master),key||id,id,!own)
-   actor.templateId=own?key:stock[id]||'g'+String(n).padStart(3,'0')
+   const requested=own?key:stock[id]||'g'+String(n).padStart(3,'0')
+   const loaded=Tide.ready.get(requested)
+   const others=Array.from(Tide.ready.keys()).filter(k=>k!==Tide.who).sort()
+   const standIn=others[n%others.length]||Tide.who
+   const actor=bind(T.cloneSkinned(loaded||Tide.ready.get(standIn)||W.actor.master),key||id,id,!own||!loaded)
+   actor.templateId=loaded?requested:standIn
+   if(!loaded)actor.waitingFor=requested
    actor.root.userData.memberId=key||id
    return actor
  }
  async function prepare(keys){
   const ids=Array.from(new Set(keys.filter(k=>Tide.paths[k])))
-  while(ids.length)await Promise.all(ids.splice(0,2).map(async id=>Tide.ready.set(id,await template(id))))
+  async function lane(){
+   while(ids.length){
+    const id=ids.shift()
+    try{await template(id)}
+    catch(e){console.warn('暂用替补造型',id,e.message)}
+   }
+  }
+  await Promise.all([lane(),lane()])
  }
  return {load,guest,prepare}
 })()

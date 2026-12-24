@@ -84,7 +84,9 @@ const CampCast=(()=>{
     function hide(){for(const p of visible){p.stopWalk();p.rig.removeFromParent()}visible.length=0}
     function add(parent,id,details,flavor=0){
       const key=id;
-      if(!pool.has(key))pool.set(key,make(W,id,details,flavor));
+      // A delayed supporting player can take her own look next time she enters.
+      const prior=pool.get(key);
+      if(!prior||(!prior.rig.parent&&Tide.ready.has(prior.actor.waitingFor)))pool.set(key,make(W,id,details,flavor));
       const npc=pool.get(key);
       parent.add(npc.rig);if(!visible.includes(npc))visible.push(npc);
       npc.stopWalk();npc.play.clear();

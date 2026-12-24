@@ -2,7 +2,7 @@
 'use strict';
 const CampAftershow=(()=>{
   const G=typeof CampSongs==='undefined'?require('./songs.js'):CampSongs;
-  const lin=('047　'+Tide.byRole.lin.name+''),zhou=('022　'+Tide.byRole.zhou.name+''),egg='加个蛋　·　老观众';
+  const lin=('047　'+Tide.byRole.lin.name+''),zhou=('022　'+Tide.byRole.zhou.name+''),egg='靠窗那位　·　老观众';
   const line=(pic,who,text)=>({pic,who,text});
   const scene=(label,title,...lines)=>({label,title,lines});
   // 初舞台随节目单一起回看。不能用后来的组队、好感或淘汰状态改写这一天。
@@ -35,8 +35,8 @@ const CampAftershow=(()=>{
       line('closing1',lin,'叔叔也看我直播？你怎么从来没跟我说过？'),
       line('afterair1',egg,'我也刚知道啊！她说我天天吃饭拿手机外放，隔着一张桌子，听了三年了。'));
     return scene('看看下面的回复','老观众来了',
-      line('afterair1',egg,('有人问我怎么认识'+Tide.byRole.lin.name+'的。说出来你别笑，当年我就是想知道，她那碗面到底吃上没有。')),
-      line('closing1',lin,'吃上了。那天我妈还给我卧了个蛋。你这网名，我一记就记了三年。'),
+      line('afterair1',egg,('有人问我怎么认识'+Tide.byRole.lin.name+'的。说出来你别笑，当年我就是想知道，她怎么每次都挑靠窗那排坐。')),
+      line('closing1',lin,'那儿有个倒影啊。我一抬头，就能看见有人跟着我小声唱。'),
       line('afterair1',egg,'那给我留个位置。等你下回开播，我还坐第一排。'));
   }
   function theme(t){
@@ -70,7 +70,7 @@ const CampAftershow=(()=>{
   function windowSong(){
     return scene('听听楼下的录音','窗户开大点儿',
       line('closing1',lin,'《借我一晚》播完，妈妈发来一条语音。点开全是风声，过了一会儿，有人在底下喊我。'),
-      line('afterair1','楼下的邻居','小林！你不在家，我还真不习惯。刚看完节目，又想喊你开窗了。'),
+      line('afterair1','楼下的邻居','楼上的！你不在家，我还真不习惯。刚看完节目，又想喊你开窗了。'),
       line('closing1','妈妈','我让她上楼来录，非不肯。说她站楼下喊，你才知道她是谁。'),
       line('closing3',lin,'我把手机伸到窗外，冲楼下唱了一句。没等我唱完，底下先传来一句“哪间寝室的？要熄灯了！”'));
   }

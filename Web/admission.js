@@ -50,7 +50,7 @@ const Admission=(()=>{
         <div class="badgeTop">${mark}　登岛证<span>TRAINEE</span></div>
         <div class="idFace"><img src="${hero.image}" alt="${Tide.byRole.lin.name}的入营照片" fetchpriority="high"><b>${hero.no}</b></div>
         <div class="idName"><strong>${hero.name}</strong><span>${hero.age} 岁　${hero.occupation}</span></div>
-        <div class="codebars"></div><small>TIDE · 505 · ${hero.room} · ${hero.no}</small>
+        <div class="codebars"></div><small>SEA SALT · 505 · ${hero.room} · ${hero.no}</small>
       </div>
       <i class="buckle" aria-hidden="true"></i>
     </aside>
@@ -99,7 +99,7 @@ const Admission=(()=>{
     el('pastBack').disabled=!i;
     el('pastCount').innerHTML=images.map((_,j)=>'<i class="'+(i===j?'lit':i>j?'seen':'')+'"></i>').join('');
     el('pastCount').setAttribute('aria-label','第 '+(i+1)+' 幕，共 '+images.length+' 幕');
-    next.firstElementChild.textContent=scene.reply||(i?'下一幕':'新一轮开始');
+    next.firstElementChild.textContent=scene.reply||(i?'下一幕':'翻开船票');
   }
   function step(delta,rival=false){
     if(past.hidden||home.hidden||traveling||frame+delta<0||(reply&&delta>0))return;
@@ -210,7 +210,7 @@ const Admission=(()=>{
     if(!resume){
       const first=typeof IslandSeason==='undefined'?null:IslandSeason.ep(s);
       const dates=first?[...first.days,first.event]:[1,2,3,4];
-      sheet.innerHTML=`<header>${mark} 潮汐505 录制通告<i>初舞台　/　学员联</i></header>
+      sheet.innerHTML=`<header>${mark} 海盐505 录制通告<i>初舞台　/　学员联</i></header>
         <div class="shootList">${story.days.map((hint,i)=>`<div><time>第 ${dates[i]} 天</time><b>${hint}</b><span>${['许愿池广场','声乐室 / 练习室','练习室','演播厅'][i]}</span></div>`).join('')}</div>
         <footer><span>${start} 集合　　 ${finish} 熄灯</span><strong>${hero.no}　${hero.name}</strong></footer>`;
     }

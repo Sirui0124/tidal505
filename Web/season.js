@@ -601,6 +601,7 @@ const IslandSeason=(()=>{
       for(const p of round.near)if(p?.id==='p090')p.name=C.names[89];
     }
     if(s.look!=null&&s.look!==''&&!C.hasLook(s.look))return false;
+    if(s.postcard!=null&&!['home','friend'].includes(s.postcard))return false;
     if(s.reply!=null&&!['','seat','rival'].includes(s.reply))return false;
     return true;
   }

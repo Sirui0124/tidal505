@@ -5,7 +5,8 @@ const IslandPack=(()=>{
     return new Promise((ok,no)=>{
       const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
       const job=new Worker(url);
-      const end=()=>{job.terminate();URL.revokeObjectURL(url)};
+      const timer=setTimeout(()=>{end();no(Error('场景解码超时。'))},30000);
+      const end=()=>{clearTimeout(timer);job.terminate();URL.revokeObjectURL(url)};
       job.onmessage=({data})=>{end();if(data.error)no(Error(data.error));else ok(data)};
       job.onerror=e=>{end();no(Error(e.message+' @'+e.lineno))};
       job.postMessage(data,transfer);

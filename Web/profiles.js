@@ -54,8 +54,7 @@ const CampProfiles=(()=>{
   look(89,'chen',0x344d5c,'plain',[1.17,.97,.89],1.028,1.068);
   const bio={
     lin:{no:'047',name:names[46],age:cast[names[46]][1],occupation:Tide.byRole.lin.title,room:'603',image:Tide.portrait(Tide.who),
-      history:'在潮声台附近录翻唱，习惯每晚八点和观众见面。唱第一首之前，我都得先问一句“听得见吗？”',
-      wish:'想听台下的人当面回我一声。'},
+      history:Tide.origin.history,wish:Tide.origin.wish},
     xu:{name:'顾瑛',habit:'唱前先按一个琴键',want:'找一个能把和声接住的人'},
     zhou:{name:names[21],history:'在小剧场认识的朋友，习惯用四拍把大家的呼吸凑齐。',habit:'敲着膝盖数拍子',want:'在转身前找到换气的空当'},
     tang:{name:names[68],habit:'用鞋尖点镜子里的地标',want:'想找个能跟上最后两拍的搭档'},
@@ -63,9 +62,9 @@ const CampProfiles=(()=>{
   };
   // 试穿不入账。启程时各计一件，节目分班后班服配色优先。
   const clothes={
-    shirt:{title:'条纹衬衫',boost:{vocal:3},band:0x94bdee},
-    flare:{title:'亮橙球衣',boost:{dance:3},band:0xff5b06},
-    leather:{title:'短款皮衣',boost:{camera:3},band:0x27242b}
+    shirt:{title:'海风水手服',boost:{vocal:3},band:0x115262},
+    flare:{title:'樱桃棒球衫',boost:{dance:3},band:0xf45268},
+    leather:{title:'星夜礼裙',boost:{camera:3},band:0x192b57}
   };
   const hasLook=id=>typeof id==='string'&&Object.hasOwn(clothes,id);
   const luggage={

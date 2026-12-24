@@ -4,12 +4,12 @@
 const CampPicture=(()=>{
   const modes={
     lite:{label:'流畅',ratio:1.36,limit:620000,floor:.82},
-    auto:{label:'均衡',ratio:2.2,limit:1550000,floor:.68},
+    auto:{label:'均衡',ratio:1.78,limit:920000,floor:.68},
     sharp:{label:'清晰',ratio:2.6,limit:2170000,floor:.73}
   };
   const slot='tide505.phone.picture';
   const small=()=>navigator.deviceMemory>0&&navigator.deviceMemory<=2;
-  let option='auto';
+  let option=small()?'lite':'auto';
   try{
     const prev=localStorage.getItem(slot);
     if(Object.hasOwn(modes,prev))option=prev;

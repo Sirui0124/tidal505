@@ -1,4 +1,4 @@
-潮汐505 海岛运行资源 · 来自用户提供的 12 月 23 日开发包。
+海盐505 海岛运行资源 · 来自用户提供的 12 月 23 日开发包。
 行走与小跑使用 Carnegie Mellon University Graphics Lab Motion Capture Database 的 07_01、35_18 片段，经重定向和触地调整。
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 https://mocap.cs.cmu.edu/

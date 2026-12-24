@@ -18,6 +18,8 @@ const CasePacking=(()=>{
     timers.add(t);
   }
   function place(o,key,draw=true){
+    o.dataset.tile=key;
+    if(key==='card')o.dataset.name=Tide.byRole.lin.name;
     const [x,y,w,h,u,v,sw,sh]=tiles[key];
     Object.assign(o.style,{left:(x+256)/25.6+'%',top:(y+224)/21.12+'%',width:w/25.6+'%',height:h/21.12+'%'});
     if(draw){

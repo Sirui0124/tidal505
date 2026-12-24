@@ -8,8 +8,8 @@ async function makeReception(P){
  const X=-6.62,Y=-13.68,z=paths.height(X,Y),stand=new T.Group();
  W.scenery.add(stand);stand.position.set(X,Y,z);
  const {box,bar,add,sphere,mesh}=CampProps.batch();
- const navy=0x60445d,teal=0xd9a5bd,aqua=0xf6f2f0,honey=0xbfc6d0,paper=0xf6f2f0,metal=0x8b92a0;
- const ink='#f6f2f0',jade='#e8b9cd',white='#252335',gold='#693854';
+ const navy=0x063d50,teal=0x009c96,aqua=0xbcf2de,honey=0xff725b,paper=0xfffaeb,metal=0x779ea8;
+ const ink='#fff9e9',jade='#a4e8d9',white='#073549',gold='#ba3939';
  function art(width,height,paint){
    const a=document.createElement('canvas');a.width=width;a.height=height;
    const c=a.getContext('2d');
@@ -40,28 +40,37 @@ async function makeReception(P){
  box(teal,0,-.727,2.53,4.02,.058,.35);
  sign(0,-.762,2.533,3.98,.334,art(2048,172,(fill,text,c)=>{
    fill(jade,0,0,2048,172);sun(c,117,86,58);
-   text('潮 汐 505',white,210,91,82);
-   fill('#997b94',680,49,2,83);text('学 员 报 到 处',white,795,91,92);
-   text('CHECK-IN',gold,1933,93,55,'right');
+   text('海 盐 505',white,210,91,82);
+   fill('#238789',680,49,2,83);text('入 岛 邮 亭',white,795,91,92);
+   text('POST  /  01',gold,1933,93,55,'right');
  }));
+ // Stripe the lip of the awning. Eight pennants hang above the counter.
+ for(let i=0;i<24;i++)box(i%2?paper:teal,(i-11.5)/6,-.782,2.325,.166,.12,.094);
+ for(let i=0;i<8;i++){
+   const x=(i-3.5)*.473;
+   const cloth=new T.BufferGeometry();
+   cloth.setAttribute('position',new T.Float32BufferAttribute([x-.158,-.779,2.29,x,-.779,2.074+(i%3)*.028,x+.158,-.779,2.29],3));
+   cloth.computeVertexNormals();
+   stand.add(new T.Mesh(cloth,new T.MeshStandardMaterial({color:[honey,teal,paper][i%3],side:T.DoubleSide})));
+ }
  box(navy,0,.98,1.32,3.73,.056,2.32);
  sign(0,.94,1.36,3.73,2.17,art(2048,1190,(fill,text,c)=>{
    const backing=c.createLinearGradient(0,0,1910,1190);
-   for(const [at,tone] of [[0,'#ddb2c6'],[.31,'#faf4f5'],[.66,'#efcbd9'],[1,'#c9cdd7']])backing.addColorStop(at,tone);
+   for(const [at,tone] of [[0,'#73cddd'],[.31,'#fff9ea'],[.66,'#d6f7e9'],[1,'#69c7b7']])backing.addColorStop(at,tone);
    fill(backing,0,0,2048,1190);fill(jade,0,0,46,1190);
    for(let i=0;i<7;i++)for(let k=0;k<4;k++){
-     text('✧  潮汐505',i%2?'#d4b4c3':'#c5b0c2',55+k*545+(i%2)*90,i*183+70,47);
+     text('✧  海盐505',i%2?'#94c8be':'#78b8b2',55+k*545+(i%2)*90,i*183+70,47);
    }
-   text('潮汐岛',white,1010,197,105,'center');
-   text('T  I  D  E      /      5  0  5',gold,1010,300,50,'center');
+   text('第一班船',white,1010,197,105,'center');
+   text('S E A   S A L T     /     5 0 5',gold,1010,300,50,'center');
  }));
  box(teal,0,-.218,.488,3.38,.658,.942);
  box(paper,0,-.219,.984,3.45,.711,.051);
  box(honey,0,-.552,.854,3.39,.02,.021);
  sign(0,-.562,.492,3.35,.657,art(1675,328,(fill,text,c)=>{
    fill(jade,0,0,1675,328);sun(c,1470,188,236);
-   text('潮汐 505   /   学员报到',white,92,141,81);
-   text('T I D E   I S L A N D      /      0 1',gold,97,238,36);
+   text('海盐 505   /   学员报到',white,92,141,81);
+   text('I S L A N D   P O S T      /      0 1',gold,97,238,36);
  }));
  function nameCard(x,value){
    box(navy,x,-.495,1.096,.551,.08,.178);
@@ -110,7 +119,7 @@ async function makeReception(P){
    const fade=c.createLinearGradient(0,468,0,797);
    fade.addColorStop(0,'rgba(3,17,31,0)');fade.addColorStop(1,'#03111f');
    c.fillStyle=fade;c.fillRect(0,468,1500,400);
-   label('潮汐 505',75,121,57);
+   label('海盐 505',75,121,57);
    label('比赛公告板',66,295,132);
    label('101 位学员    /    11 个出道位',75,458,51,'#fff',500);
    const [debut,first,second,third,last]=IslandSeason.editions;

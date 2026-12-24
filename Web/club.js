@@ -305,7 +305,7 @@ const CampClub=(()=>{
         text(a,'Night Live',0,0,151,'#ff72c9',758,'italic 900');a.shadowBlur=7;
         text(a,'Night Live',0,0,151,'#ffdde6',758,'italic 900');a.restore();
         a.shadowColor='#05ebff';a.shadowBlur=13;
-        text(a,'★   潮 汐   5 0 5    /    开 放 麦   ★',432,269,32,'#8efdff',632);
+        text(a,'★   海 盐   5 0 5    /    开 放 麦   ★',432,269,32,'#8efdff',632);
       });
       box(dark,-1.95,4.118,2.239,3.782,.091,1.532,metal);
       screen(sign,-1.95,4.067,2.239,3.688,1.444,0,half,1.64);

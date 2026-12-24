@@ -6,7 +6,7 @@ function tideSigns(group){
   c.width=w>5?2048:768;c.height=Math.round(c.width*h/w)
   const W=c.width,H=c.height
   const paint=g.createLinearGradient(0,0,W,H)
-  paint.addColorStop(0,'#dfabc2');paint.addColorStop(.5,'#fcf5f5');paint.addColorStop(1,'#bfc6d0')
+  paint.addColorStop(0,'#60cbbd');paint.addColorStop(.5,'#fffbeb');paint.addColorStop(1,'#7dbdd2')
   g.fillStyle=paint;g.fillRect(0,0,W,H);g.lineWidth=H*.025;g.strokeStyle='#b392a5';g.strokeRect(0,0,W,H)
   g.textAlign='center';g.textBaseline='middle'
   g.font='800 '+Math.floor(H*(sub?.52:.68))+'px "PingFang SC",sans-serif';g.fillStyle='#272434'
@@ -18,10 +18,10 @@ function tideSigns(group){
   face.name='潮汐岛 · '+main
   group.add(face)
  }
- plaque(3.058,5.41,6.18,1.405,'潮 汐 5 0 5','T I D A L    I S L A N D    C A M P')
- plaque(31.057,6.198,9.84,2.29,'潮 汐 岛 演 播 厅','T I D A L    L I V E    S T A G E')
+ plaque(3.058,5.41,6.18,1.405,'海 盐 5 0 5','S E A  S A L T    I S L A N D    C A M P')
+ plaque(31.057,6.198,9.84,2.29,'潮 汐 岛 演 播 厅','S E A  S A L T    L I V E    S T A G E')
  plaque(-.091,1.335,.748,.143,'潮汐岛救生站','',-Math.PI/2,3.082,-52.81)
- for(let i=0;i<4;i++)plaque(-3.131,.27,.946,.184,'潮汐岛  ·  505','',i*Math.PI/2,0,-11)
+ for(let i=0;i<4;i++)plaque(-3.131,.27,.946,.184,'海盐  ·  505','',i*Math.PI/2,0,-11)
 }
 /* Offline load paths + instancing. The vertex order, seams and topology come
    from the Blender build. Frustum rejection changes instance lists only. */

@@ -20,7 +20,7 @@
  document.getElementById('tide-roster').onclick=()=>{
    const s=window.IslandGame?.s,l=s?.league?.people
    const done=s?.rounds?.length===4
-   modal.innerHTML='<header><b>潮汐 505　/　'+(done?'成团名单与最终顺位':'入营名册')+'</b><button>关闭</button></header><p>入营 101 人　→　61　→　35　→　22　→　11 人成团。票数相同时依次比较本场支持票、专业分及入营签序。</p><input type="search" placeholder="姓名、号码或专长" aria-label="查找选手"><section></section>'
+   modal.innerHTML='<header><b>海盐 505　/　'+(done?'成团名单与最终顺位':'入营名册')+'</b><button>关闭</button></header><p>入营 101 人　→　61　→　35　→　22　→　11 人成团。票数相同时依次比较本场支持票、专业分及入营签序。</p><input type="search" placeholder="姓名、号码或专长" aria-label="查找选手"><section></section>'
    const q=modal.querySelector('input'),list=modal.querySelector('section')
    q.oninput=()=>{
     list.replaceChildren()

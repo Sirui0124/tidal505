@@ -7,6 +7,9 @@
   const take=window.islandTake||null;
   const P=window.IslandGame={time:0,mode:'home',ready:false,room:'',entry:'',lastHit:-1,sceneAt:0,
     s:null,trans:null,after:null,target:'',travelTitle:'',start:0,frames:0,err:null,act:null,talk:null};
+  Object.defineProperty(P,'waitingForInput',{get(){
+    return !!(take||CampTouch.paused||ui.modal||StarWelcome.reading||P.mode==='home'&&!selected);
+  }});
   P.pace=IslandGuide.createPace();
   const slot='tidal505.island.2',historySlot='tidal505.ends.2',canvas=$('island');
   const audio=P.audio=CampAudio.create(P),ui=P.ui=CampHUD.create(P);
@@ -17,7 +20,9 @@
   function fail(error){
     if(P.err)return;
     const text=String(error?.message||error);
-    P.err=text;$('err').hidden=false;
+    P.err=text;
+    if(Tide.problem){Tide.problem(text);console.error(error);return}
+    $('err').hidden=false;
     $('err').innerText=window.IslandLAN?'载入没有完成。\n'+text+'\n请用手机浏览器重新打开，确认和电脑连着同一 Wi-Fi。':'这次载入没有完成。\n'+text+'\n保留文件旁边的 Web 文件夹，用电脑版 Edge 或 Chrome 重新打开。';
     console.error(error?.stack||error);
   }
@@ -85,7 +90,11 @@
     if(!s)return;
     StarWelcome.hide();
     if(bag!=='last')s.arrival='desk';
-    selected=s;audio.start();if(bag==='last')audio.cue('zip');audio.track('home',.39,0,true);
+    selected=s;
+    // Keep the first departure in memory for a retry. Persist only a valid
+    // on-island checkpoint, never overwrite an older save on network failure.
+    Tide.departure=JSON.parse(JSON.stringify(s));
+    audio.start();if(bag==='last')audio.cue('zip');audio.track('home',.39,0,true);
     const dwell=Admission.ticket(s,bag==='last');
     P.departAfter=take?0:performance.now()+dwell*1000;
     if(P.ready)launch();
@@ -286,7 +295,7 @@
     const s=P.s,e=S.ep(s),q=s.rounds.at(-1);
     audio.track('rank',.596,0,true);
     P.mode='count';P.revealed=false;phaseAt=P.time;ui.toggle('show');
-    html('broadcast',`<div class="corner"><img src="Web/mark.svg" alt="">潮汐505　·　顺位发表　/　${q.total} 进 ${q.cut}</div><div class="trackname"><b>047　${Tide.byRole.lin.name}</b>${q.cut} 个席位，最后一张是谁的？</div>`);
+    html('broadcast',`<div class="corner"><img src="Web/mark.svg" alt="">海盐505　·　顺位发表　/　${q.total} 进 ${q.cut}</div><div class="trackname"><b>047　${Tide.byRole.lin.name}</b>${q.cut} 个席位，最后一张是谁的？</div>`);
   }
   function reveal(){
     if(P.revealed)return;
@@ -362,7 +371,7 @@
     const [who,line,recall]=a.pages[i],last=i===a.pages.length-1;
     const fell=s.night==='collapse',late=s.night==='curfew';
     const note=fell?'提前收工':late?'熄灯查寝':'登岛第一晚';
-    const tag=recall?'回忆　·　'+({school:'初中小剧场演出',sing:'十五岁那年',onair:'直播间'})[recall]:
+    const tag=recall?'回忆　·　'+({school:'初中小剧场演出',sing:Tide.origin.home,onair:'直播间'})[recall]:
       i===0?'603 寝室　·　'+note+(!fell&&s.reply==='rival'?'　·　加练  舞蹈 +2':''):'603 寝室';
     const panel=$('sub').querySelector('.bedStory');
     panel.dataset.memory=recall||'';
@@ -422,7 +431,7 @@
     P.beat=0;P.showTime=0;P.lastHit=-10;P.played=-1;
     P.beatSong=song;
     phaseAt=P.time;audio.track(song.idx,.87,0,false);
-    html('broadcast',`<div class="corner"><img src="Web/mark.svg" alt="">潮汐505　·　${S.ep(P.s).title}<em>ON AIR</em></div>
+    html('broadcast',`<div class="corner"><img src="Web/mark.svg" alt="">海盐505　·　${S.ep(P.s).title}<em>ON AIR</em></div>
       <div class="trackname"><b>${song.title}</b><i>047</i>${Tide.byRole.lin.name}${!P.s.idx&&!CampTheme.active(P.s)?'　·　夏姐工作室':''}${P.band.length>3?'　·　'+P.band.length+' 人合唱':P.s.unit.length?'　·　'+P.s.unit.map(k=>S.names(P.s,k)).join('　'):''}</div>
       <button class="skip" data-click="skip">跳过　<kbd>F</kbd></button>`);
     const screen=$('broadcast'),lyric=document.createElement('div');
@@ -616,7 +625,6 @@
   for(const name of ['lostpointercapture','pointercancel'])canvas.addEventListener(name,e=>{if(e.pointerId===drag?.pointer)drag=null});
   canvas.addEventListener('wheel',e=>{if(!P.trans&&!ui.modal&&['field','sea'].includes(P.mode))P.ctrl?.zoom(e.deltaY)},{passive:true});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('设备暂停了 3D 图形，刷新页面即可继续。'))});
   function resize(){
     if(!W)return;
     if(W.pref.handheld)Object.assign(W.pref,CampPicture.settings());
@@ -692,8 +700,10 @@
     process=true;step(dt,true,P.trans?0:elapsed).finally(()=>{process=false;requestAnimationFrame(frame)});
   }
   async function load(){
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('手机暂时无法显示 3D 画面，请关闭其他占用内存的页面后重试。'))});
     CampTouch.mount(P);opening();
-    const prefs={...(window.IslandPhone&&!take?CampPicture.settings():{}),adapt:true,sunSize:take?.shadow||(window.IslandPhone?1024:2048),samples:take?.samples||0};
+    if(P.err)return;
+    const prefs={...(window.IslandPhone&&!take?CampPicture.settings():{}),adapt:true,prewarm:!window.IslandPhone,sunSize:take?.shadow||(window.IslandPhone?1024:2048),samples:take?.samples||0};
     if(!take)await new Promise(done=>requestAnimationFrame(()=>setTimeout(done,0)));
     let reported=0;
     function loading(v){
@@ -713,7 +723,9 @@
     P.cancelRoute=life.cancel;P.satchel=CampSatchel.create(P);
     island.warp('fountain');island.update(.01);W.render(.01);
     ui.progress(.982,'码头已经到了');
-    await W.details;
+    // Optional refinements and supporting actors must not hold the departure.
+    W.populate();
+    ui.progress(1,'已靠岸');
     CampPicture.stream(P);
     P.ready=true;$('loading').hidden=true;
     if(selected){$('arrive').hidden=selected===previous;launch()}

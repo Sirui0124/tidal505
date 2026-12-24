@@ -25,12 +25,20 @@ const LocalIsland=(()=>{
     while(queue.length&&running<10){
       running++;
       const [file,ok,no]=queue.shift(),s=document.createElement('script');
-      const done=()=>{ s.remove(); running--;dispatch(); };
+      const timer=setTimeout(()=>{done();no(new Error('场景读取超时，请检查网络。'))},30000);
+      const done=()=>{clearTimeout(timer);s.onload=s.onerror=null;s.remove();running--;dispatch()};
       s.async=true;s.onload=()=>{done();ok()};s.onerror=()=>{done();no(new Error('无法读取文件 '+file))};
       s.src=new URL(file,photos&&file.startsWith('Photo_')?photos:root).href;document.head.appendChild(s);
     }
   }
   function script(file){return new Promise((yes,no)=>{queue.push([file,yes,no]);dispatch()})}
+  async function inflate(bytes){
+    if(typeof DecompressionStream==='undefined'){
+      if(!window.SaltInflate)await script('../inflate.js');
+      return window.SaltInflate(new Uint8Array(bytes)).slice().buffer;
+    }
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+  }
   async function open(name,job) {
     if(window.IslandLAN){
       const mobile=!job.original&&window.IslandPhone&&window.IslandMobileAssets?.includes(name);
@@ -52,8 +60,7 @@ const LocalIsland=(()=>{
     if(job.count!==spec.count) throw new Error(name+' 数据中断');
     let data=job.buffer.buffer;
     if(spec.codec==='deflate') {
-      const raw=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'));
-      job.buffer=null;data=await new Response(raw).arrayBuffer();
+      job.buffer=null;data=await inflate(data);
     }
     if(data.byteLength!==spec.size) throw new Error(name+' 大小不正确');
     job.buffer=null;
@@ -99,5 +106,5 @@ const LocalIsland=(()=>{
       early.set(name,first);first.catch(()=>early.delete(name));
     }
   }
-  return {get,model,texture,report,script};
+  return {get,model,texture,report,script,inflate};
 })();

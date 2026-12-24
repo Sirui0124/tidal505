@@ -223,7 +223,7 @@ const FirstEpisode=(()=>{
       aim?aim.aside:a.reply;
     return {a,moment,assess,question,response,result,answer,live,plus,lead,strong,matched,low,
       shot:'solo'+a.shot,gradeShot:'grade'+'ABCF'.indexOf(g),weak:!strong||!matched||!steady,
-      line:retry?a.retry:'我每晚开播都要先问一句。今天也想问问大家，听得见吗？'};
+      line:retry?a.retry:Tide.origin.line};
   }
   // 等级、保留时长、人气分别取已结算的数据。只根据本局播出的画面写观众的留言。
   function ending(s){
@@ -258,11 +258,11 @@ const FirstEpisode=(()=>{
         s.reply==='rival'?(''+Tide.byRole.zhou.name+'说主题曲还得跟我比。我把手机往后挪了挪，给她也腾了个位置。'):replay});
     if(r.seconds<=3)return finish('three','三秒以后',('022　'+Tide.byRole.zhou.name+''),('我刚喊她们过来看你，怎么就换人了？'+Tide.byRole.lin.name+'，先别关。我陪你从头再找一遍。'));
     if(!lead)return plus?finish('missing','留在现场的那一句',('022　'+Tide.byRole.zhou.name+''),'老师给了你 '+r.grade+'，这个播了。可我等到片尾也没等到'+name+'。我还跟她们夸了半天呢。'):
-      finish('waiting','没播完的后半首','加个蛋　·　老观众','头一回听你唱歌，你妈喊你去吃面。三年了，今晚好不容易等到你上电视，怎么还得追着你要完整版啊？');
+      finish('waiting','留在岛上的半首歌',Tide.origin.voice,'船上那段试唱，我没听完整。今天守到片尾，居然还差一句。你要不要亲口补给我听？');
     if(spoken&&r.grade==='A'&&air.cuts.every(c=>c.seconds))return finish('lights','那天，整间寝室都醒了',('022　'+Tide.byRole.zhou.name+''),'你妈让我录一段咱们看节目的样子。电视里刚念到 A，这帮人就开始拍床板了。你听听，还听得见老师说话吗？');
-    if(spoken&&loud)return finish('crowd','妈妈的新头像','夏姐　·　语音消息',(''+Tide.byRole.lin.name+'，你三年前那条视频又火了。你猜评论区问得最多的是什么？“她妈妈知道她上电视了吗？”'));
-    if(spoken)return finish('egg','给你加个蛋','加个蛋　·　老观众','今晚我妈煮了两碗面，非要坐下来跟我一块儿看。她说，想看看当年那个不肯吃饭的小孩长多高了。');
-    return finish('once','还有人按了回放','加个蛋　·　老观众','平常我爸一到八点就要换台。今天倒好，我去盛了碗面，她把你那段看了三遍。');
+    if(spoken&&loud)return finish('crowd','靠窗的座位','夏姐　·　语音消息','你们坐的那班船，今天又开了。船长把你的初舞台放在靠窗那排的小电视上了。');
+    if(spoken)return finish('egg','欠我的照片',Tide.origin.voice,'节目看完了。你在船上答应的那张舞台照，记得给我也留一张。');
+    return finish('once','有人按了回放',Tide.origin.voice,'屋里的人说没看清。我按了三遍回放，第四遍谁都没说话，就我还想再看。');
   }
   return {acts,guests,companies,board,first,appearance,verdict,aside,seat,introduction,solo,waitForMe,story,ending};
 })();

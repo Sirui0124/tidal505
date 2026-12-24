@@ -5,7 +5,7 @@ function openMoments(root,scene,bio,next){
   const likes=scene.likes.map(name=>`<b>${name}、</b>`).join('');
   const comments=scene.comments.map(([name,text])=>`<p><b>${name}</b>：${text}</p>`).join('');
   const heart='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C8 17.6 2 13.8 2 8.1 2 2.7 8.9 1.3 12 6c3.1-4.7 10-3.3 10 2.1 0 5.7-6 9.5-10 12.9Z"/></svg>';
-  const photoNames=['下播后的麦克风','潮汐505 的入营信','刚打开的行李箱'];
+  const photoNames=['下播后的麦克风','海盐505 的入营信','刚打开的行李箱'];
   const image=i=>`<span class="snap snap${i}" role="img" aria-label="${photoNames[i]}"></span>`;
   root.innerHTML=`<div class="momentStack">
     <article class="momentPost" aria-label="朋友圈">

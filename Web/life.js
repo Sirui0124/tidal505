@@ -391,10 +391,13 @@ const IslandLife=(()=>{
       P.reception.group(key==='rules'?'hall':key);
       const skip=()=>welcome('phones');
       const toPlaza=()=>{releaseDesk();field()};
-      if(key==='desk')ask({style,speaker:'签到员',tag:'学员报到处',text:('047 号，'+Tide.byRole.lin.name+'到了吗？'),
-        options:[opt('到！',()=>welcome('rules')),back(skip,'跳过讲解')]});
-      else if(key==='rules')ask({style,speaker:'带队编导',tag:'入营集合',text:'人齐了，欢迎来潮汐岛！<br>初舞台是独唱，三首歌里挑一首。',
-        options:[opt('那今天先做什么？',skip)]});
+      const friend=Tide.byRole.zhou.name;
+      const meet=s.reply==='rival'?friend+'说，今晚练习室见。':s.reply==='seat'?friend+'替你把靠窗的箱子搬下船了。':'你的登岛证里夹着一张'+Tide.origin.item+'。';
+      const address=who=>{s.postcard=who;skip()};
+      if(key==='desk')ask({style,speaker:'签到员',tag:'潮汐岛 · 码头邮亭',text:'047 号，'+Tide.byRole.lin.name+'？'+meet,
+        options:[opt('到！领取明信片',()=>welcome('rules')),back(skip,'先办寄存')]});
+      else if(key==='rules')ask({style,speaker:'邮亭值班员',tag:'海盐邮戳 · 01',text:'第 4 天录完初舞台，我们会洗出一张你的照片。<br>收件人写谁？',
+        options:[opt('寄回'+Tide.origin.home,()=>address('home')),opt('送给'+friend,()=>address('friend'))]});
       else if(key==='phones')ask({style:style+' surrender',speaker:'签到员',tag:'入营第一件事　·　交手机',
         text:phones.ask,caption:phones.aside,extra:CampSatchel.intake(s),
         options:market.phoneAnswers.map(reply=>opt(phones[reply].label,()=>{

@@ -122,3 +122,56 @@
 .tide-world[open]{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;inset:0;background:#081422;overflow:hidden}
 .tide-world iframe{display:block;width:100%;height:100%;border:0}
 .tide-world::backdrop{background:#06111e}
+
+.tide-world .salt-network:not([hidden]){position:absolute;z-index:4;bottom:max(3vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;align-items:center;gap:.75em;background:#073749;color:white;padding:.6em 1em;border:1px solid #acf7e6;border-radius:15px;font-size:clamp(13px,2.8vh,18px);box-shadow:0 6px 20px #08283d44}
+.tide-world .salt-network.fault{bottom:40%;padding:1.4em}
+.tide-world .salt-network span{overflow-wrap:anywhere}
+.tide-world .salt-network button:not([hidden]){white-space:nowrap;font:inherit;font-weight:bold;padding:.53em .9em;border:0;border-radius:12px;background:#b8f6e4;color:#102d4c;cursor:pointer}
+.tide-world .salt-network button[hidden]{display:none}
+
+/* The cast list doubles as the tear-off portion of the ticket. */
+.fb-season .ear:has(.salt-cast){
+  background:linear-gradient(0deg,#042a3eee,transparent 62%),url(../Web/Open/ferry.webp) left center/cover #1a8c9e;
+  grid-template-rows:auto auto minmax(0,1fr)
+}
+.fb-season .ear:has(.salt-cast) header{background:#052f46e3;border:0}
+.fb-season .ear:has(.salt-cast) header button{background:#12445699;border-color:#b4efdd77;color:#edfff7}
+.fb-season .salt-cast{gap:4.5vw;grid-template-columns:1fr 1.02fr;padding:4vh max(4vw,var(--right)) 4vh max(4vw,var(--left))}
+.salt-cast article{gap:.7em;padding:0 0 1em;text-shadow:0 1px 9px #00304799}
+.fb-season .salt-cast article .salt-port{margin-bottom:0}
+.salt-port small{font:700 .82em/1.5 system-ui;letter-spacing:.14em;color:white}
+.salt-port i{display:inline-block;width:1.7em;height:.27em;background:#ff826b;vertical-align:.28em}
+.fb-season .salt-cast h2{color:white;font:850 clamp(30px,4.15vw,76px)/1.35 system-ui;letter-spacing:.02em;margin:.18em 0}
+.fb-season .salt-cast p{color:#f7fff4;line-height:1.6}
+.fb-season .salt-cast aside{
+ align-self:center;max-height:100%;gap:0;padding:1.16em 1.5em 1em;background:#fff9eb;color:#0c4355;
+ border-radius:1.15em;box-shadow:0 .8em 3.5em #00364d4d;border:0
+}
+.salt-pass,.salt-stub{display:flex;justify-content:space-between;align-items:center}
+.salt-pass{padding-bottom:.87em;border-bottom:1px dashed #97b9ad}
+.salt-pass span{color:#ce5041;font:800 .84em ui-monospace,monospace;letter-spacing:.085em}
+.fb-season .ear .salt-cast button.ear-cast{
+ color:#174252;text-align:left;background:transparent;border-radius:0;border:0;border-bottom:1px solid #b9d0c97d;
+ gap:1.05em;padding:.85em .18em;line-height:1.44
+}
+.fb-season .ear .salt-cast button.ear-cast:hover,.fb-season .ear .salt-cast button.ear-cast:focus-visible{background:#d1f5e9;border-radius:.45em}
+.salt-cast .ss-face{width:3.65em;height:4.2em;flex-shrink:0;border-radius:.65em;overflow:hidden;background:#d7e5e4}
+.salt-cast .ear-cast strong{font-size:1.28em;font-weight:750}
+.salt-cast .ear-cast em{margin-left:.82em;color:#167d78;font-size:.85em;font-style:normal}
+.salt-cast .ear-cast small{color:#526966;letter-spacing:.01em;font-size:.94em}
+.salt-cast .ear-cast b{display:grid;place-items:center;aspect-ratio:1;width:1.75em;background:#0a7979;color:#f6ffed;font:600 1.06em/1 system-ui;border-radius:50%}
+.salt-stub{color:#48746d;padding-top:.9em;font-size:.79em;letter-spacing:.1em}
+.salt-stub i{width:28%;height:1.32em;background:repeating-linear-gradient(90deg,#1f504c 0 1px,transparent 1px 3px,#1f504c 3px 5px,transparent 5px 6px,#1f504c 6px 7px,transparent 7px 10px)}
+@media(max-height:570px){
+ .fb-season .salt-cast{gap:2.7vw;padding:3.2vh max(3.5vw,env(safe-area-inset-right)) 3.2vh max(4vw,env(safe-area-inset-left))}
+ .fb-season .salt-cast aside{padding:.85em 1.2em .75em}
+ .fb-season .ear .salt-cast button.ear-cast{gap:.8em;padding:.48em .05em}
+ .salt-cast .ss-face{width:3.3em;height:3.8em}
+ .salt-pass{padding-bottom:.55em}.salt-stub{padding-top:.55em}
+}
+@media(max-height:365px){.salt-stub{display:none}.fb-season .ear .salt-cast button.ear-cast{padding-block:.32em}.salt-cast .ss-face{height:3em;width:2.6em}}
+@media(max-width:560px) and (orientation:portrait){
+ .fb-season .ear:has(.salt-cast){background:linear-gradient(0deg,#042a3e91 50%,transparent),url(../Web/Open/ferry.webp) 10% center/cover}
+ .fb-season .salt-cast{display:block;overflow-y:auto;padding:5vh 4vw 3vh}
+ .fb-season .salt-cast article{overflow:visible}.fb-season .salt-cast aside{overflow:visible;max-height:none}
+}

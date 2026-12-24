@@ -64,7 +64,7 @@ const CampRehearsal=(()=>{
         P.player.mount(song.track,true,delta=>listen(G.songs[(G.songs.indexOf(song)+delta+G.songs.length)%G.songs.length]));
         CampAudition.mount(ui);
       }
-      ask({style:'panel musicPanel recordList',tag:'潮汐505　·　音乐组',title:'初舞台，你唱哪首？',
+      ask({style:'panel musicPanel recordList',tag:'海盐505　·　音乐组',title:'初舞台，你唱哪首？',
         text:first?CampHUD.sq(S.names(s,first.id))+'　“'+CampHUD.sq(first.text)+'”':'',
         caption:G.skills.map(k=>S.labels[k]+' '+s.stats[k]).join('　')+'<br>点歌名试听，不花时间。确认选歌后不能更换。',options:[
           ...G.songs.map(q=>({...opt(q.title,()=>listen(q),q.style+' · 偏'+S.labels[q.fav]+(q.id===preference?.song?' · 聊过':'')),

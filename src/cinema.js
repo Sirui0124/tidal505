@@ -11,7 +11,7 @@
       <span>${e(label)}${info?`<small>${e(info)}</small>`:''}</span>${ico?i(ico):''}</button>`
   }
   const icon=(op,label,ico,extra='',id='')=>`<button type="button" data-op="${e(op)}" data-id="${e(id)}" class="f-icon ${e(extra)}" aria-label="${e(label)}" title="${e(label)}">${i(ico)}</button>`
-  const mark=()=>`<span class="f-brand"><img alt="" src="assets/tide.svg">潮汐 <b>505</b></span>`
+  const mark=()=>`<span class="f-brand"><img alt="" src="assets/tide.svg">海盐 <b>505</b></span>`
   const id=(p)=>({player:0,g001:1,g002:2})[p?.id]
   const gallery={"g003":["g003_g004.png",0],"g004":["g003_g004.png",1],"g005":["g005_g006.png",0],"g006":["g005_g006.png",1],"g007":["g007_g008.png",0],"g008":["g007_g008.png",1],"g009":["g009_g010.png",0],"g010":["g009_g010.png",1],"g011":["g011_g012.png",0],"g012":["g011_g012.png",1]}
   const image=(p,css='')=>{
@@ -34,10 +34,10 @@
     <h1 tabindex="-1">${e(label)}</h1>${extra}${utilities(p,d)}</header>`
   function title(d,p){
     return `<div class="f-title-shot" aria-hidden="true"></div>
-      <header class="f-head"><img class="f-emblem" src="assets/tide.svg" alt="潮汐505"><span class="f-season">第五季　·　女生季</span>${utilities(p,d)}</header>
+      <header class="f-head"><img class="f-emblem" src="assets/tide.svg" alt="海盐505"><span class="f-season">第五季　·　女生季</span>${utilities(p,d)}</header>
       <section class="f-opening">
-        <div class="f-beatword">TIDAL　/　SEASON 05</div>
-        <h1 tabindex="-1" class="f-logotype"><span>潮汐</span> <b>505</b></h1>
+        <div class="f-beatword">SEA SALT　/　SEASON 05</div>
+        <h1 tabindex="-1" class="f-logotype"><span>海盐</span> <b>505</b></h1>
         <p>潮声起了。<br>这一回，换我先唱。</p>
         <div class="f-enter"><button class="f-command gold" data-earphone type="button"><span>进入第五季<small>101 人入营　·　11 席成团</small></span>${i('arrow')}</button></div>
       </section>

@@ -98,13 +98,17 @@ const IslandWorld=(()=>{
       }
       return player;
     }
+    // Only the lead blocks boarding. The reception group has priority over
+    // cast members that will not appear until later in the season.
+    const reception=['g003',Tide.byRole.zhou.id,Tide.byRole.tang.id,'g007','g009','g010'];
+    const guests=IslandWomen.prepare(reception);
     const [actor,stage,map]=await Promise.all([
       prefs.empty?null:loadPlayer(),
       IslandStage.build(renderer,scenery,light.material,note,prefs).then(async stage=>{
         await stage.textures();return stage;
       }),
       IslandStage.sky(initial).then(sky=>{note('天空',1);return sky}),
-      light.ambient(), IslandWomen.prepare(Object.keys(Tide.paths))
+      light.ambient()
     ]);
     const shoes=actor?['R','L'].map(x=>actor.root.getObjectByName('foot'+x)):[];
     note('人物',1);
@@ -177,6 +181,7 @@ const IslandWorld=(()=>{
     note('材质',1);
     note('光影',.35);
     stats.loaded=true;
+    stats.populate=()=>guests.then(()=>IslandWomen.prepare(Object.keys(Tide.paths).filter(k=>k!==Tide.who&&!reception.includes(k))));
     stats.details=stage.streaming?new Promise((ok,no)=>setTimeout(()=>stage.textures(true).then(ok,no),800)):Promise.resolve();
     stats.details.catch(e=>{stats.detailError=e.message;console.error(e)});
     return stats;

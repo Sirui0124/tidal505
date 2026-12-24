@@ -47,7 +47,7 @@ const CampSatchel=(()=>{
     let picture=icon('bag');
     if(t){
       const [x,y,w,h]=t.slice(4),sx=CaseSheet.width-w,sy=CaseSheet.height-h;
-      picture=`<i style="width:${Math.min(4,3.65*w/h)}em;aspect-ratio:${w}/${h};background-size:${100*CaseSheet.width/w}% ${100*CaseSheet.height/h}%;background-position:${100*x/sx}% ${100*y/sy}%"></i>`;
+      picture=`<i data-tile="${tile}" style="width:${Math.min(4,3.65*w/h)}em;aspect-ratio:${w}/${h};background-size:${100*CaseSheet.width/w}% ${100*CaseSheet.height/h}%;background-position:${100*x/sx}% ${100*y/sy}%"></i>`;
     }
     return `<div class="bagItem keepsake"><div>${picture}</div><span>${title}<small>${note}</small></span></div>`;
   }
@@ -63,10 +63,11 @@ const CampSatchel=(()=>{
       const clock=`<div class="pocketClock">DAY ${S.day(s)}　/　${T.stamp(s.clock.minute)} <span>${icon('bolt')}体力 <b>${s.energy} / ${S.maxEnergy(s)}</b></span></div>`;
       const kit=CampProfiles.first(s.bag),look=CampProfiles.hasLook(s.look)&&CampProfiles.clothes[s.look];
       const personal=view==='papers';
+      const mail=s.postcard?belonging('card','舞台明信片 · '+Tide.mailTo(s),s.reports.length?'已寄出 · 初舞台尾声查看回信':'第 4 天录制后寄出'):'';
       const stock=personal?[
         belonging('card','047 学员证',(''+Tide.byRole.lin.name+'　·　603 寝室')),
         belonging(s.bag,kit.title,CampProfiles.bonus(kit)),
-        look?belonging('in_'+s.look,look.title,CampProfiles.bonus(look)):belonging('towel','毛巾','出发行李')
+        look?belonging('in_'+s.look,look.title,CampProfiles.bonus(look)):belonging('towel','毛巾','出发行李'),mail
       ].join(''):M.items.map((g,k)=>{
         const a=p.lots[k];
         if(g.energy){

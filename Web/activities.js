@@ -175,7 +175,7 @@ const CampActivities=(()=>{
       const count=S.roster(s).length;
       const album=`<button data-click="call:mates"><span>岛上同学录${fresh?'<small>新同学 · '+page.name+'　'+page.role+'</small>':''}</span><b>${count} 位同学　›</b></button>`;
       const line=([spot,title,tip,tail])=>`<button data-click="go:${spot}"><span>${title}<small>${tip}</small></span><b>${tail}　›</b></button>`;
-      ui.list(`<article class="callSheet"><header><b>潮汐505　/　录制组</b><time>第 ${d} 天　${T.stamp(now)}</time></header>
+      ui.list(`<article class="callSheet"><header><b>海盐505　/　录制组</b><time>第 ${d} 天　${T.stamp(now)}</time></header>
         <h2>今日通告 <small>录制日餐补 ¥${M.dayFee}</small></h2>
         <p>第 ${ep.event} 天　${ep.title}${!s.idx&&song?'《'+song.title+'》':''}录制　·　还有 ${ep.event-d} 天<br>仅在录制结束时发放。训练日不发，兼职另结。</p>
         <button class="planNow" data-click="call:goal"><span>${goal.title}${planTip?'<small>'+planTip+'</small>':''}</span><b>${goal.kind==='find'?'带路':goal.kind==='wrap'?'收工':'查看'}　›</b></button>

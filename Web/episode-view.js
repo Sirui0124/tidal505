@@ -90,7 +90,7 @@ const CampEpisode=(()=>{
       const exitLabel=watch?'返回结果':archive?(page==='shelf'?'退出回看':'节目单'):chapter==='hall'?'直接去候场':chapter==='stage'?'看四项点评':'看播出反馈';
       const stamp=watch?sq(watch.stamp):archive?'回看':'第 '+(day===4?stageDay:day)+' 天';
       const sound=()=>audio.enabled?'关闭声音':'开启声音';
-      const head=`<header class="epTop"><div class="epMark"><img alt="" src="Web/mark.svg"><b>潮汐<span>505</span></b><em>${stamp}</em><strong>${sq(tag)}</strong></div>
+      const head=`<header class="epTop"><div class="epMark"><img alt="" src="Web/mark.svg"><b>海盐<span>505</span></b><em>${stamp}</em><strong>${sq(tag)}</strong></div>
         <div class="epTools"><button class="epSound" title="${sound()}" aria-label="${sound()}" ${bind('sound',()=>{
           audio.start(!audio.enabled,film?film.start+film.t:undefined);
           const b=document.querySelector('.epSound');
@@ -252,7 +252,12 @@ const CampEpisode=(()=>{
       }
       if(page==='last'){
         scoreTrack('home',.24);
+        if(s.postcard)return story(finish.lastPic,'初舞台尾声',('047　'+Tide.byRole.lin.name),finish.last,next('拆开回信','saltMail'),{day:6,meta:'海盐邮亭　·　有一封回信'});
         return story(finish.lastPic,'初舞台尾声',('047　'+Tide.byRole.lin.name+''),finish.last,next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:'下一站　·　第 7 天，主题曲教学'});
+      }
+      if(page==='saltMail'&&s.postcard){
+        return story(s.postcard==='home'?'closing1':'closing2','海盐邮亭　·　第一张舞台照',Tide.mailTo(s),Tide.mailText(s),
+          next(archive?'回到节目单':'看播出反馈',archive?'shelf':null),{day:6,meta:Tide.origin.item+'　/　潮汐岛寄出'});
       }
       throw Error('未找到初舞台镜头');
     }

@@ -11,7 +11,7 @@ const CampClassmates=(()=>{
     const no=String(n).padStart(3,'0'),name=C.names[n-1],id=C.cast[name]?.[0]||'p'+no;
     people.push({id,no,name,role,story,scene,link,ask,choices:[[a,answer],[b,other]],group:groups[Math.floor(people.length/4)]});
   }
-  add(47,'直播间的翻唱主播',('十五岁发第一条翻唱。每晚八点开播，'+Tide.byRole.lin.name+'总等弹幕里飘过一串「1」才敢开口。补位电话打来时，最后 211 位观众刚下线。'),('第一次试排，台下一片静。她习惯性地问了声「听得见吗」，'+Tide.byRole.zhou.name+'举起了一根手指。'),22,
+  add(47,Tide.byRole.lin.title,Tide.origin.history,Tide.origin.wish,22,
     '以前我一问听不听得见，满屏都是 1。你们倒是出个声啊。','举起一根手指。','行，老观众，今天你点歌。','给她起个调。','等会儿，这调也太高了吧！');
   add(1,'卸任的女团队长','解散演唱会最后八秒，周岚突然失声。全场喊她的名字，唱完高音的是侧幕里的罗沫。半年后，她带着这首歌来面试。','导演叫门外的伴舞进来试唱。周岚第一次把麦递给罗沫时，主持人还在报自己的名字。她拦住人，重新报了一遍。',90,
     '明天那首歌，我想请罗沫唱第一句。她一看我递麦就往后退。','你问过她想唱哪句吗？','还真没问过。我给人分词分惯了。等我一下，我去问。','你先坐到台下去。','好。三年了，我还没正对着她听过一首歌。');
